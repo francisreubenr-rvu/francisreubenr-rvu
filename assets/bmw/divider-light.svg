@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 18" width="900" height="18" role="presentation">
+  <defs>
+    <clipPath id="div-clip"><rect x="0" y="0" width="900" height="18" /></clipPath>
+    <linearGradient id="ethereal-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A0E3" stop-opacity="0" />
+      <stop offset="28%" stop-color="#5CE1FF" stop-opacity="0.95" />
+      <stop offset="52%" stop-color="#4C7EFF" stop-opacity="0.95" />
+      <stop offset="76%" stop-color="#FF4D6D" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#E21836" stop-opacity="0" />
+    </linearGradient>
+    <filter id="d-glow" x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .wave-a { stroke-dasharray: 240 680; animation: flowA 8.6s linear infinite; }
+    .wave-b { stroke-dasharray: 200 720; animation: flowB 10.8s linear infinite; }
+    .beam { animation: sweepBeam 7.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    @keyframes flowA { 0% { stroke-dashoffset: 920; } 100% { stroke-dashoffset: 0; } }
+    @keyframes flowB { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 920; } }
+    @keyframes sweepBeam { 0% { transform: translateX(-280px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(920px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .wave-a, .wave-b, .beam { animation: none; } }
+  </style>
+  <g clip-path="url(#div-clip)">
+    <line x1="0" y1="9" x2="900" y2="9" stroke="#CBD5E1" stroke-width="1" />
+    <path class="wave-a" d="M 0 9 Q 112 2, 225 9 T 450 9 T 675 9 T 900 9" fill="none" stroke="#00A0E3" stroke-width="1.2" stroke-opacity="0.6" />
+    <path class="wave-b" d="M 0 9 Q 112 16, 225 9 T 450 9 T 675 9 T 900 9" fill="none" stroke="#E21836" stroke-width="1.2" stroke-opacity="0.6" />
+    <rect class="beam" x="0" y="7.8" width="260" height="2.4" rx="1.2" fill="url(#ethereal-beam)" filter="url(#d-glow)" />
+  </g>
+</svg>

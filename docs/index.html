@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en" data-brand="bmw" data-surface="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Francis Reuben R | Engineering Portfolio</title>
+  <meta name="description" content="B.Tech CSE (Data Science) at RV University, Bengaluru. Software, security, machine learning, and embedded IoT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-silk: cubic-bezier(0.45, 0, 0.55, 1);
+      --t-theme: 620ms var(--ease-out);
+      --t-fast: 240ms var(--ease-out);
+    }
+
+    /* BMW M Ethereal - Dark (Default) */
+    html[data-brand="bmw"][data-surface="dark"] {
+      --bg: #04060a;
+      --bg-elevated: rgba(10, 15, 28, 0.72);
+      --bg-card: rgba(11, 17, 31, 0.66);
+      --bg-card-hover: rgba(16, 24, 43, 0.84);
+      --bg-pill: rgba(9, 14, 26, 0.85);
+      --bg-dock: rgba(6, 10, 19, 0.76);
+      --border: rgba(56, 78, 114, 0.34);
+      --border-strong: rgba(92, 225, 255, 0.32);
+      --text-1: #f8fafc;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+      --accent-1: #00a0e3;
+      --accent-1-soft: rgba(0, 160, 227, 0.14);
+      --accent-1-text: #67d5ff;
+      --accent-2: #e21836;
+      --accent-2-soft: rgba(226, 24, 54, 0.15);
+      --accent-2-text: #ff758f;
+      --accent-3: #4c7eff;
+      --accent-3-soft: rgba(76, 126, 255, 0.15);
+      --accent-3-text: #8eb0ff;
+      --accent-4: #cbd5e1;
+      --accent-4-soft: rgba(203, 213, 225, 0.11);
+      --accent-4-text: #e2e8f0;
+      --spot: rgba(0, 160, 227, 0.12);
+      --spectrum: linear-gradient(90deg, #00a0e3 0%, #4c7eff 34%, #e21836 68%, #00a0e3 100%);
+      --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+      --code-bg: rgba(15, 23, 42, 0.85);
+    }
+
+    /* BMW M Ethereal - Light (Alpine) */
+    html[data-brand="bmw"][data-surface="light"] {
+      --bg: #f5f7fb;
+      --bg-elevated: rgba(255, 255, 255, 0.84);
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --bg-pill: rgba(255, 255, 255, 0.92);
+      --bg-dock: rgba(255, 255, 255, 0.78);
+      --border: rgba(148, 163, 184, 0.38);
+      --border-strong: rgba(0, 160, 227, 0.45);
+      --text-1: #0a0e17;
+      --text-2: #475569;
+      --text-3: #64748b;
+      --accent-1: #0088cc;
+      --accent-1-soft: rgba(0, 160, 227, 0.11);
+      --accent-1-text: #0070a8;
+      --accent-2: #d61634;
+      --accent-2-soft: rgba(226, 24, 54, 0.10);
+      --accent-2-text: #b8102a;
+      --accent-3: #2343b8;
+      --accent-3-soft: rgba(35, 67, 184, 0.10);
+      --accent-3-text: #1c3596;
+      --accent-4: #0a0e17;
+      --accent-4-soft: rgba(10, 14, 23, 0.07);
+      --accent-4-text: #1e293b;
+      --spot: rgba(0, 160, 227, 0.08);
+      --spectrum: linear-gradient(90deg, #00a0e3 0%, #2343b8 34%, #e21836 68%, #00a0e3 100%);
+      --shadow-card: 0 18px 40px -24px rgba(15, 23, 42, 0.14);
+      --code-bg: rgba(241, 245, 249, 0.95);
+    }
+
+    /* Google Editorial - Dark */
+    html[data-brand="google"][data-surface="dark"] {
+      --bg: #0d1117;
+      --bg-elevated: rgba(20, 25, 33, 0.88);
+      --bg-card: rgba(22, 27, 34, 0.84);
+      --bg-card-hover: rgba(28, 34, 44, 0.96);
+      --bg-pill: rgba(13, 17, 23, 0.9);
+      --bg-dock: rgba(18, 22, 29, 0.82);
+      --border: rgba(48, 54, 61, 0.85);
+      --border-strong: rgba(66, 133, 244, 0.5);
+      --text-1: #f1f3f4;
+      --text-2: #9aa0a6;
+      --text-3: #7d8590;
+      --accent-1: #4285f4;
+      --accent-1-soft: rgba(66, 133, 244, 0.15);
+      --accent-1-text: #8ab4f8;
+      --accent-2: #ea4335;
+      --accent-2-soft: rgba(234, 67, 53, 0.15);
+      --accent-2-text: #f28b82;
+      --accent-3: #fbbc05;
+      --accent-3-soft: rgba(251, 188, 5, 0.15);
+      --accent-3-text: #fdd663;
+      --accent-4: #34a853;
+      --accent-4-soft: rgba(52, 168, 83, 0.15);
+      --accent-4-text: #81c995;
+      --spot: rgba(66, 133, 244, 0.11);
+      --spectrum: linear-gradient(90deg, #4285f4 0%, #ea4335 28%, #fbbc05 56%, #34a853 84%, #4285f4 100%);
+      --shadow-card: 0 18px 42px -24px rgba(0, 0, 0, 0.65);
+      --code-bg: rgba(13, 17, 23, 0.92);
+    }
+
+    /* Google Editorial - Light */
+    html[data-brand="google"][data-surface="light"] {
+      --bg: #ffffff;
+      --bg-elevated: rgba(248, 249, 250, 0.92);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-hover: #f8f9fa;
+      --bg-pill: #ffffff;
+      --bg-dock: rgba(255, 255, 255, 0.84);
+      --border: #dadce0;
+      --border-strong: rgba(26, 115, 232, 0.5);
+      --text-1: #202124;
+      --text-2: #5f6368;
+      --text-3: #70757a;
+      --accent-1: #1a73e8;
+      --accent-1-soft: rgba(26, 115, 232, 0.11);
+      --accent-1-text: #1a73e8;
+      --accent-2: #d93025;
+      --accent-2-soft: rgba(217, 48, 37, 0.10);
+      --accent-2-text: #c5221f;
+      --accent-3: #f29900;
+      --accent-3-soft: rgba(251, 188, 5, 0.15);
+      --accent-3-text: #b06000;
+      --accent-4: #188038;
+      --accent-4-soft: rgba(52, 168, 83, 0.11);
+      --accent-4-text: #137333;
+      --spot: rgba(26, 115, 232, 0.07);
+      --spectrum: linear-gradient(90deg, #4285f4 0%, #ea4335 28%, #fbbc05 56%, #34a853 84%, #4285f4 100%);
+      --shadow-card: 0 14px 36px -22px rgba(60, 64, 67, 0.18);
+      --code-bg: #f1f3f4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg);
+      color: var(--text-1);
+      transition: background-color var(--t-theme), color var(--t-theme);
+      overflow-x: hidden;
+    }
+
+    /* Ambient Atmospheric Layers */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-bmw, .ambient-google {
+      position: absolute;
+      inset: 0;
+      transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
+    }
+
+    html[data-brand="bmw"] .ambient-bmw { opacity: 1; transform: scale(1); }
+    html[data-brand="bmw"] .ambient-google { opacity: 0; transform: scale(1.03); }
+    html[data-brand="google"] .ambient-bmw { opacity: 0; transform: scale(1.03); }
+    html[data-brand="google"] .ambient-google { opacity: 1; transform: scale(1); }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      will-change: transform;
+    }
+    .nebula-cyan {
+      width: 560px; height: 560px; top: -180px; right: -80px;
+      background: radial-gradient(circle, rgba(0, 160, 227, 0.25), transparent 68%);
+      animation: floatNebulaA 16s var(--ease-silk) infinite;
+    }
+    .nebula-royal {
+      width: 620px; height: 620px; top: 24%; left: -210px;
+      background: radial-gradient(circle, rgba(35, 67, 184, 0.22), transparent 70%);
+      animation: floatNebulaB 20s var(--ease-silk) infinite;
+    }
+    .nebula-red {
+      width: 520px; height: 520px; bottom: -160px; right: 10%;
+      background: radial-gradient(circle, rgba(226, 24, 54, 0.2), transparent 68%);
+      animation: floatNebulaC 18s var(--ease-silk) infinite;
+    }
+    html[data-surface="light"] .nebula-cyan { opacity: 0.45; }
+    html[data-surface="light"] .nebula-royal { opacity: 0.32; }
+    html[data-surface="light"] .nebula-red { opacity: 0.35; }
+
+    .bmw-mist-beams {
+      position: absolute;
+      top: 0; right: 12%; width: 220px; height: 100%;
+      transform: skewX(-22deg);
+      opacity: 0.16;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        #00a0e3 18%, transparent 28%,
+        #4c7eff 48%, transparent 58%,
+        #e21836 78%, transparent 96%
+      );
+      mask-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.4) 75%, transparent);
+      -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.4) 75%, transparent);
+    }
+    html[data-surface="light"] .bmw-mist-beams { opacity: 0.08; }
+
+    .google-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(128, 134, 139, 0.24) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, rgba(0, 0, 0, 0.9), transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, rgba(0, 0, 0, 0.9), transparent 85%);
+    }
+    .google-wash {
+      position: absolute;
+      top: -220px; left: 50%; transform: translateX(-50%);
+      width: 960px; height: 420px;
+      background: radial-gradient(ellipse at center, rgba(66, 133, 244, 0.15), rgba(52, 168, 83, 0.06) 45%, transparent 72%);
+      filter: blur(55px);
+    }
+
+    #starCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Switch Shockwave Pulse Bar */
+    .top-pulse {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 60;
+      background: var(--spectrum);
+      background-size: 200% 100%;
+      animation: spectrumSlide 9s linear infinite;
+      transition: opacity 400ms ease;
+    }
+
+    /* Main Container */
+    .shell {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 20px 72px;
+    }
+
+    /* Sticky Glassmorphic Control Dock */
+    .dock {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px 9px 16px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: var(--bg-dock);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.45);
+      transition: background-color var(--t-theme), border-color var(--t-theme);
+    }
+
+    .dock-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-1);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 28px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mark-bmw, .mark-google {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: opacity 420ms var(--ease-out), transform 460ms var(--ease-out);
+    }
+
+    .mark-bmw span {
+      display: block;
+      width: 5px;
+      height: 14px;
+      border-radius: 1px;
+      transform: skewX(-22deg);
+    }
+    .mark-bmw span:nth-child(1) { background: #00a0e3; }
+    .mark-bmw span:nth-child(2) { background: #4c7eff; }
+    .mark-bmw span:nth-child(3) { background: #e21836; }
+
+    .mark-google span {
+      display: block;
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+    }
+    .mark-google span:nth-child(1) { background: #4285f4; }
+    .mark-google span:nth-child(2) { background: #ea4335; }
+    .mark-google span:nth-child(3) { background: #fbbc05; }
+    .mark-google span:nth-child(4) { background: #34a853; }
+
+    html[data-brand="bmw"] .mark-bmw { opacity: 1; transform: scale(1); }
+    html[data-brand="bmw"] .mark-google { opacity: 0; transform: scale(0.75); }
+    html[data-brand="google"] .mark-bmw { opacity: 0; transform: scale(0.75); }
+    html[data-brand="google"] .mark-google { opacity: 1; transform: scale(1); }
+
+    .dock-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Single-Touch Theme Switcher */
+    .mode-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color var(--t-fast), background-color var(--t-theme);
+    }
+    .mode-switch:hover { border-color: var(--border-strong); }
+    .mode-switch:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+      box-shadow: 0 4px 16px -4px var(--accent-1);
+      transition: transform 480ms var(--ease-out), background 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+      z-index: 0;
+    }
+
+    html[data-brand="google"] .switch-thumb {
+      transform: translateX(100%);
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      box-shadow: 0 4px 16px -4px rgba(66, 133, 244, 0.55);
+    }
+
+    .switch-opt {
+      position: relative;
+      z-index: 1;
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: center;
+      white-space: nowrap;
+      color: var(--text-2);
+      transition: color 360ms var(--ease-out);
+    }
+
+    html[data-brand="bmw"] .switch-opt[data-target="bmw"] { color: #ffffff; }
+    html[data-brand="google"] .switch-opt[data-target="google"] { color: #ffffff; }
+
+    .surface-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-1);
+      cursor: pointer;
+      transition: border-color var(--t-fast), transform var(--t-fast), background-color var(--t-theme), color var(--t-theme);
+    }
+    .surface-btn:hover { border-color: var(--border-strong); transform: scale(1.06); }
+    .surface-btn:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding: 44px 44px 38px;
+      border-radius: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background-color var(--t-theme), border-color var(--t-theme), box-shadow var(--t-theme);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: var(--spectrum);
+      background-size: 200% 100%;
+      animation: spectrumSlide 8.5s linear infinite;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-2);
+      transition: background-color var(--t-theme), border-color var(--t-theme), color var(--t-theme);
+    }
+
+    .status-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      transition: background-color var(--t-theme);
+    }
+    html[data-brand="google"] .status-dot { background: #34a853; }
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      color: var(--accent-1);
+      opacity: 0;
+      animation: radarPing 2.8s var(--ease-out) infinite;
+    }
+    html[data-brand="google"] .status-dot::after { color: #34a853; }
+
+    .hero h1 {
+      margin: 20px 0 14px;
+      font-size: clamp(2.45rem, 5.2vw, 3.7rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-1);
+      transition: color var(--t-theme);
+    }
+
+    /* Morphing Signature Bar */
+    .sig-wrap {
+      position: relative;
+      height: 8px;
+      width: 196px;
+      margin-bottom: 22px;
+    }
+
+    .sig-bmw, .sig-google {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 480ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    .sig-bmw span {
+      height: 5.5px;
+      width: 44px;
+      border-radius: 1px;
+      transform: skewX(-22deg);
+    }
+    .sig-bmw span:nth-child(1) { background: #00a0e3; box-shadow: 0 0 14px rgba(0, 160, 227, 0.55); }
+    .sig-bmw span:nth-child(2) { background: #4c7eff; box-shadow: 0 0 14px rgba(76, 126, 255, 0.5); }
+    .sig-bmw span:nth-child(3) { background: #e21836; box-shadow: 0 0 14px rgba(226, 24, 54, 0.55); }
+
+    .sig-google span {
+      height: 5px;
+      border-radius: 999px;
+    }
+    .sig-google span:nth-child(1) { width: 52px; background: #4285f4; }
+    .sig-google span:nth-child(2) { width: 38px; background: #ea4335; }
+    .sig-google span:nth-child(3) { width: 28px; background: #fbbc05; }
+    .sig-google span:nth-child(4) { width: 42px; background: #34a853; }
+
+    html[data-brand="bmw"] .sig-bmw { opacity: 1; transform: translateX(0); }
+    html[data-brand="bmw"] .sig-google { opacity: 0; transform: translateX(-10px); }
+    html[data-brand="google"] .sig-bmw { opacity: 0; transform: translateX(10px); }
+    html[data-brand="google"] .sig-google { opacity: 1; transform: translateX(0); }
+
+    .hero-sub {
+      margin: 0 0 20px;
+      font-size: clamp(1.04rem, 1.55vw, 1.18rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-2);
+      transition: color var(--t-theme);
+    }
+
+    .domain-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .domain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-1);
+      transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-theme), color var(--t-theme);
+    }
+    .domain-chip:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .domain-chip i {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      display: block;
+      transition: background-color var(--t-theme);
+    }
+    .dot-1 { background: var(--accent-1); }
+    .dot-2 { background: var(--accent-2); }
+    .dot-3 { background: var(--accent-3); }
+    .dot-4 { background: var(--accent-4); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: transform var(--t-fast), box-shadow var(--t-fast), background-color var(--t-theme), border-color var(--t-theme), color var(--t-theme);
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent-1);
+      color: #ffffff;
+      border: 1px solid transparent;
+      box-shadow: 0 10px 26px -12px var(--accent-1);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 32px -10px var(--accent-1); }
+
+    .btn-ghost {
+      background: var(--bg-pill);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+
+    /* Dual Morphing Kinetic Sculpture */
+    .hero-art {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      transition: opacity 640ms var(--ease-out), transform 740ms var(--ease-out);
+    }
+
+    html[data-brand="bmw"] .art-bmw { opacity: 1; transform: scale(1) rotate(0deg); }
+    html[data-brand="bmw"] .art-google { opacity: 0; transform: scale(0.84) rotate(24deg); pointer-events: none; }
+    html[data-brand="google"] .art-bmw { opacity: 0; transform: scale(0.84) rotate(-24deg); pointer-events: none; }
+    html[data-brand="google"] .art-google { opacity: 1; transform: scale(1) rotate(0deg); }
+
+    /* Manifesto Block */
+    .manifesto {
+      margin: 28px 0 42px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent-1);
+      font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+      line-height: 1.72;
+      color: var(--text-2);
+      transition: background-color var(--t-theme), border-color var(--t-theme), color var(--t-theme);
+    }
+
+    /* Section Header */
+    .sec {
+      margin-top: 46px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .sec-accent {
+      width: 4.5px;
+      height: 24px;
+      border-radius: 2px;
+      transition: background-color var(--t-theme), transform var(--t-theme);
+    }
+    html[data-brand="bmw"] .sec-accent { transform: skewX(-22deg); border-radius: 1px; }
+    .sec-accent.a1 { background: var(--accent-1); }
+    .sec-accent.a2 { background: var(--accent-2); }
+    .sec-accent.a3 { background: var(--accent-3); }
+    .sec-accent.a4 { background: var(--accent-4); }
+
+    .sec-num {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: background-color var(--t-theme), color var(--t-theme);
+    }
+    .sec-num.a1 { background: var(--accent-1-soft); color: var(--accent-1-text); }
+    .sec-num.a2 { background: var(--accent-2-soft); color: var(--accent-2-text); }
+    .sec-num.a3 { background: var(--accent-3-soft); color: var(--accent-3-text); }
+    .sec-num.a4 { background: var(--accent-4-soft); color: var(--accent-4-text); }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.28rem, 2vw, 1.54rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-1);
+      white-space: nowrap;
+      transition: color var(--t-theme);
+    }
+
+    .sec-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background-color var(--t-theme);
+    }
+    .sec-rule::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -30%;
+      width: 30%; height: 100%;
+      background: var(--spectrum);
+      animation: ruleGlide 6.5s var(--ease-silk) infinite;
+    }
+
+    .sec-cap {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+
+    /* Bento Grids & Spotlight Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 320ms var(--ease-out), border-color var(--t-fast), background-color var(--t-theme), box-shadow var(--t-theme);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%);
+      transition: opacity 320ms ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .card:hover::after { opacity: 1; }
+
+    .card-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      transition: background-color var(--t-theme), color var(--t-theme);
+    }
+    .tag-1 { background: var(--accent-1-soft); color: var(--accent-1-text); }
+    .tag-2 { background: var(--accent-2-soft); color: var(--accent-2-text); }
+    .tag-3 { background: var(--accent-3-soft); color: var(--accent-3-text); }
+    .tag-4 { background: var(--accent-4-soft); color: var(--accent-4-text); }
+
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-2);
+      transition: color var(--t-theme);
+    }
+
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .proj-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+      text-decoration: none;
+      transition: color var(--t-fast);
+    }
+    .proj-title:hover { color: var(--accent-1-text); }
+
+    .proj-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform var(--t-fast), background-color var(--t-theme), color var(--t-theme);
+    }
+    .proj-badge:hover { transform: scale(1.04); }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .stack-chip {
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: background-color var(--t-theme), border-color var(--t-theme), color var(--t-theme);
+    }
+
+    .sub-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text-3);
+      line-height: 1.6;
+    }
+    .sub-note a {
+      color: var(--accent-1-text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .sub-note a:hover { text-decoration: underline; }
+
+    /* Record List */
+    .record-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .record-item {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color var(--t-fast), background-color var(--t-theme), transform var(--t-fast);
+    }
+    .record-item:hover { border-color: var(--border-strong); transform: translateX(3px); }
+    .record-item .card-tag { margin: 0; text-align: center; }
+    .record-text { font-size: 0.94rem; line-height: 1.58; color: var(--text-2); }
+    .record-text strong { color: var(--text-1); font-weight: 700; }
+    .record-text code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+    }
+
+    .quote-strip {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-3);
+      font-size: 0.94rem;
+      color: var(--text-2);
+      font-style: normal;
+      transition: background-color var(--t-theme), border-color var(--t-theme);
+    }
+
+    /* Toolkit Rows */
+    .toolkit-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: background-color var(--t-theme), border-color var(--t-theme);
+    }
+
+    .tool-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-1);
+    }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-1);
+      transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-theme);
+    }
+    .tool-pill:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .tool-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Footer CTA */
+    .footer-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+      padding: 34px 28px 30px;
+      border-radius: 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: background-color var(--t-theme), border-color var(--t-theme);
+    }
+    .footer-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: var(--spectrum);
+      background-size: 200% 100%;
+      animation: spectrumSlide 9.5s linear infinite;
+    }
+    .footer-card p {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text-1);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .shortcut-hint {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-3);
+    }
+    .shortcut-hint kbd {
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text-1);
+      font-family: var(--font-mono);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Keyframes */
+    @keyframes spectrumSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes radarPing {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      80% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes ruleGlide {
+      0% { left: -30%; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { left: 105%; opacity: 0; }
+    }
+    @keyframes floatNebulaA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-36px, 28px) scale(1.09); }
+    }
+    @keyframes floatNebulaB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(42px, -30px) scale(1.1); }
+    }
+    @keyframes floatNebulaC {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-28px, -24px) scale(1.08); }
+    }
+    @keyframes spinCW { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spinCCW { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    @keyframes dashFlow { 0% { stroke-dashoffset: 380; } 100% { stroke-dashoffset: 0; } }
+    @keyframes dashFlowRev { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 320; } }
+
+    .svg-spin-cw { animation: spinCW 28s linear infinite; }
+    .svg-spin-ccw { animation: spinCCW 22s linear infinite; }
+    .svg-spin-slow { animation: spinCW 38s linear infinite; }
+    .svg-flow-1 { stroke-dasharray: 98 282; animation: dashFlow 8s linear infinite; }
+    .svg-flow-2 { stroke-dasharray: 74 246; animation: dashFlowRev 10s linear infinite; }
+    .svg-flow-3 { stroke-dasharray: 58 214; animation: dashFlow 6.6s linear infinite; }
+
+    /* Responsive Mobile (<= 760px) */
+    @media (max-width: 760px) {
+      .shell { padding: 12px 14px 56px; }
+      .dock { padding: 8px 10px 8px 14px; border-radius: 18px; }
+      .dock-brand span.brand-name { display: none; }
+      .switch-opt { padding: 6px 10px; font-size: 0.72rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px 22px 26px;
+        gap: 22px;
+      }
+      .hero-art { width: 210px; height: 210px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .record-item { grid-template-columns: 1fr; gap: 10px; }
+      .record-item .card-tag { justify-self: start; }
+      .tool-row { grid-template-columns: 1fr; gap: 10px; }
+      .sec-cap { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-pulse" aria-hidden="true"></div>
+
+  <!-- Ambient Dual-Mode Backgrounds -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-bmw">
+      <div class="nebula nebula-cyan"></div>
+      <div class="nebula nebula-royal"></div>
+      <div class="nebula nebula-red"></div>
+      <div class="bmw-mist-beams"></div>
+      <canvas id="starCanvas"></canvas>
+    </div>
+    <div class="ambient-google">
+      <div class="google-dots"></div>
+      <div class="google-wash"></div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- Single-Touch Floating Control Dock -->
+    <nav class="dock" aria-label="Theme and navigation">
+      <a class="dock-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-bmw"><span></span><span></span><span></span></span>
+          <span class="mark-google"><span></span><span></span><span></span><span></span></span>
+        </span>
+        <span class="brand-name">Francis Reuben R</span>
+      </a>
+
+      <div class="dock-controls">
+        <button id="brandToggle" class="mode-switch" type="button" role="switch" aria-checked="false" aria-label="Switch between BMW M Ethereal and Google Editorial themes">
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <span class="switch-opt" data-target="bmw">BMW M</span>
+          <span class="switch-opt" data-target="google">Google</span>
+        </button>
+
+        <button id="surfaceToggle" class="surface-btn" type="button" aria-label="Toggle dark and light surface">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="top" class="hero reveal in">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>OPEN TO INTERNSHIPS / BENGALURU, IN</span>
+        </div>
+
+        <h1>Francis Reuben R</h1>
+
+        <div class="sig-wrap" aria-hidden="true">
+          <div class="sig-bmw"><span></span><span></span><span></span></div>
+          <div class="sig-google"><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <p class="hero-sub">B.Tech CSE (Data Science) at RV University</p>
+
+        <div class="domain-row">
+          <span class="domain-chip"><i class="dot-1"></i>Software</span>
+          <span class="domain-chip"><i class="dot-2"></i>Security</span>
+          <span class="domain-chip"><i class="dot-3"></i>Machine Learning</span>
+          <span class="domain-chip"><i class="dot-4"></i>Embedded IoT</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/francisreubenr" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub Profile</a>
+          <a class="btn btn-ghost" href="https://github.com/francisreubenr-rvu?tab=repositories" target="_blank" rel="noreferrer">Repositories</a>
+        </div>
+      </div>
+
+      <!-- Dual Morphing Kinetic Sculpture -->
+      <div class="hero-art" aria-hidden="true">
+        <!-- BMW M Surreal Eclipse -->
+        <svg class="art-layer art-bmw" viewBox="0 0 260 260" width="100%" height="100%">
+          <defs>
+            <linearGradient id="eclipseCorona" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5CE1FF" />
+              <stop offset="50%" stop-color="#4C7EFF" />
+              <stop offset="100%" stop-color="#FF4D6D" />
+            </linearGradient>
+            <filter id="bmwGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="5" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <g transform="translate(130, 130)">
+            <g transform="rotate(-24)">
+              <ellipse cx="0" cy="0" rx="110" ry="38" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+              <ellipse class="svg-flow-1" cx="0" cy="0" rx="110" ry="38" fill="none" stroke="#5CE1FF" stroke-width="2.2" stroke-linecap="round" filter="url(#bmwGlow)" />
+            </g>
+            <g transform="rotate(20)">
+              <ellipse cx="0" cy="0" rx="98" ry="34" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+              <ellipse class="svg-flow-2" cx="0" cy="0" rx="98" ry="34" fill="none" stroke="#FF4D6D" stroke-width="2.2" stroke-linecap="round" filter="url(#bmwGlow)" />
+            </g>
+            <g transform="rotate(-58)">
+              <ellipse cx="0" cy="0" rx="86" ry="30" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1" />
+              <ellipse class="svg-flow-3" cx="0" cy="0" rx="86" ry="30" fill="none" stroke="#4C7EFF" stroke-width="1.9" stroke-linecap="round" filter="url(#bmwGlow)" />
+            </g>
+            <g class="svg-spin-slow">
+              <circle cx="0" cy="0" r="56" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1" stroke-dasharray="2 8" />
+              <circle cx="56" cy="0" r="3" fill="#5CE1FF" />
+              <circle cx="-56" cy="0" r="3" fill="#FF4D6D" />
+            </g>
+            <circle cx="0" cy="0" r="36" fill="none" stroke="url(#eclipseCorona)" stroke-width="4" filter="url(#bmwGlow)" />
+            <circle cx="0" cy="0" r="34" fill="#050811" stroke="url(#eclipseCorona)" stroke-width="1.5" />
+            <g transform="translate(-7, -9) skewX(-22)">
+              <rect x="0" y="0" width="5" height="18" rx="1" fill="#00A0E3" />
+              <rect x="8" y="0" width="5" height="18" rx="1" fill="#4C7EFF" />
+              <rect x="16" y="0" width="5" height="18" rx="1" fill="#E21836" />
+            </g>
+          </g>
+        </svg>
+
+        <!-- Google Kinetic Orbital Emblem -->
+        <svg class="art-layer art-google" viewBox="0 0 260 260" width="100%" height="100%">
+          <g transform="translate(130, 130)">
+            <line x1="-108" y1="0" x2="108" y2="0" stroke="rgba(128,134,139,0.22)" stroke-width="1" />
+            <line x1="0" y1="-108" x2="0" y2="108" stroke="rgba(128,134,139,0.22)" stroke-width="1" />
+            <circle cx="0" cy="0" r="94" fill="none" stroke="rgba(128,134,139,0.3)" stroke-width="1" />
+            <g class="svg-spin-ccw"><circle cx="0" cy="0" r="66" fill="none" stroke="rgba(128,134,139,0.32)" stroke-width="1.2" stroke-dasharray="4 7" /></g>
+            <circle cx="0" cy="0" r="40" fill="none" stroke="rgba(128,134,139,0.28)" stroke-width="1" />
+            <g class="svg-spin-cw">
+              <circle cx="94" cy="0" r="12" fill="#4285F4" fill-opacity="0.16" />
+              <circle cx="94" cy="0" r="5.6" fill="#4285F4" />
+              <circle cx="-94" cy="0" r="12" fill="#EA4335" fill-opacity="0.16" />
+              <circle cx="-94" cy="0" r="5.6" fill="#EA4335" />
+            </g>
+            <g class="svg-spin-ccw">
+              <circle cx="0" cy="-66" r="11" fill="#FBBC05" fill-opacity="0.16" />
+              <circle cx="0" cy="-66" r="5.2" fill="#FBBC05" />
+              <circle cx="0" cy="66" r="11" fill="#34A853" fill-opacity="0.16" />
+              <circle cx="0" cy="66" r="5.2" fill="#34A853" />
+            </g>
+            <g class="svg-spin-slow">
+              <path d="M 4.5 -24.5 A 25 25 0 0 1 24.5 -4.5" fill="none" stroke="#4285F4" stroke-width="4" stroke-linecap="round" />
+              <path d="M 24.5 4.5 A 25 25 0 0 1 4.5 24.5" fill="none" stroke="#34A853" stroke-width="4" stroke-linecap="round" />
+              <path d="M -4.5 24.5 A 25 25 0 0 1 -24.5 4.5" fill="none" stroke="#FBBC05" stroke-width="4" stroke-linecap="round" />
+              <path d="M -24.5 -4.5 A 25 25 0 0 1 -4.5 -24.5" fill="none" stroke="#EA4335" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <circle cx="0" cy="0" r="5.5" fill="currentColor" />
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <div class="manifesto reveal">
+      B.Tech CSE (Data Science) at RV University, Bengaluru. I start from a problem someone actually has, ship a rough version early, and rebuild it until it holds. Most of what is below was built to solve something specific, not to fill a repository list.
+    </div>
+
+    <!-- 01 Now -->
+    <section class="sec reveal" id="now">
+      <div class="sec-head">
+        <span class="sec-accent a1"></span>
+        <span class="sec-num a1">01</span>
+        <h2>Now</h2>
+        <span class="sec-rule"></span>
+        <span class="sec-cap">Active Focus</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag tag-1">Studying</span>
+          <p>Algorithms, computer networks, data science and IoT, third semester.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag tag-2">Building</span>
+          <p>IoT sensing hardware on an ESP32, and web products that need a real user to survive.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag tag-3">Reading up on</span>
+          <p>Quantitative finance, on a self-set 180-day roadmap.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag tag-4">Looking for</span>
+          <p>Internships in software, security or ML. Active search, nothing signed.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 Selected Work -->
+    <section class="sec reveal" id="work">
+      <div class="sec-head">
+        <span class="sec-accent a2"></span>
+        <span class="sec-num a2">02</span>
+        <h2>Selected Work</h2>
+        <span class="sec-rule"></span>
+        <span class="sec-cap">Shipped Systems</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/Emet" target="_blank" rel="noreferrer">Emet</a>
+            <span class="proj-badge tag-2">CyberShield 2026 Winner</span>
+          </div>
+          <p>RAG-based vulnerability intelligence platform. The v2.0 build won CyberShield 2026.</p>
+          <div class="stack-row"><span class="stack-chip">Python</span></div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/verdict-room" target="_blank" rel="noreferrer">verdict-room</a>
+            <a class="proj-badge tag-1" href="https://verdict-room.vercel.app" target="_blank" rel="noreferrer">Live Demo</a>
+          </div>
+          <p>Purchase research assistant. Reads reviews, flags who got paid, gives a sourced verdict.</p>
+          <div class="stack-row">
+            <span class="stack-chip">Next.js</span>
+            <span class="stack-chip">Prisma</span>
+            <span class="stack-chip">Groq</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/suzune" target="_blank" rel="noreferrer">suzune</a>
+          </div>
+          <p>Local-first voice dictation for macOS. Press a key, speak, get clean text in any app.</p>
+          <div class="stack-row">
+            <span class="stack-chip">Tauri</span>
+            <span class="stack-chip">Rust</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/quorum" target="_blank" rel="noreferrer">quorum</a>
+          </div>
+          <p>Multi-agent AI advisory boardroom.</p>
+          <div class="stack-row"><span class="stack-chip">TypeScript</span></div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/coders-zone" target="_blank" rel="noreferrer">coders-zone</a>
+          </div>
+          <p>Attempt-first AI coding mentor for C, C++, Java and Python coursework.</p>
+          <div class="stack-row"><span class="stack-chip">TypeScript</span></div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/strings-guitar" target="_blank" rel="noreferrer">strings-guitar</a>
+          </div>
+          <p>Webcam guitar coach with real-time hand tracking.</p>
+          <div class="stack-row">
+            <span class="stack-chip">Next.js</span>
+            <span class="stack-chip">MediaPipe</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/marque" target="_blank" rel="noreferrer">marque</a>
+            <a class="proj-badge tag-1" href="https://francisreubenr-rvu.github.io/marque/" target="_blank" rel="noreferrer">Live Demo</a>
+          </div>
+          <p>SGPA calculator. The most finished thing here.</p>
+          <div class="stack-row">
+            <span class="stack-chip">React</span>
+            <span class="stack-chip">Vite</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="proj-top">
+            <a class="proj-title" href="https://github.com/francisreubenr-rvu/stonks" target="_blank" rel="noreferrer">stonks</a>
+          </div>
+          <p>Indian stock and mutual fund screener, NSE and BSE.</p>
+          <div class="stack-row">
+            <span class="stack-chip">TypeScript</span>
+            <span class="stack-chip">Cloudflare Worker</span>
+          </div>
+        </article>
+      </div>
+      <p class="sub-note">Full list on the <a href="https://github.com/francisreubenr-rvu?tab=repositories" target="_blank" rel="noreferrer">repositories tab</a>. Some of it is coursework and some of it is unfinished, and the commit dates will tell you which.</p>
+    </section>
+
+    <!-- 03 Record -->
+    <section class="sec reveal" id="record">
+      <div class="sec-head">
+        <span class="sec-accent a3"></span>
+        <span class="sec-num a3">03</span>
+        <h2>Record</h2>
+        <span class="sec-rule"></span>
+        <span class="sec-cap">Competitions &amp; Honors</span>
+      </div>
+      <div class="record-list">
+        <div class="record-item">
+          <span class="card-tag tag-2">Security Hackathon</span>
+          <div class="record-text"><strong>CyberShield 2026 winner</strong> with Emet v2.0, built with Niharika KP, Gopreet Shaharsh and Aryan Dubey.</div>
+        </div>
+        <div class="record-item">
+          <span class="card-tag tag-1">National Hackathon</span>
+          <div class="record-text"><strong>Smart India Hackathon 2026 entry</strong>, ISRO problem statement <code>SIH26171</code>, six-person RVU team.</div>
+        </div>
+        <div class="record-item">
+          <span class="card-tag tag-3">Debate</span>
+          <div class="record-text"><strong>Two-time State KISA Debate Champion</strong>.</div>
+        </div>
+        <div class="record-item">
+          <span class="card-tag tag-4">Model UN</span>
+          <div class="record-text"><strong>Three-time Best MUNner</strong>.</div>
+        </div>
+      </div>
+      <div class="quote-strip">
+        The debate habit is the reason my READMEs argue a position and my pull requests come with reasons.
+      </div>
+    </section>
+
+    <!-- 04 Toolkit -->
+    <section class="sec reveal" id="toolkit">
+      <div class="sec-head">
+        <span class="sec-accent a4"></span>
+        <span class="sec-num a4">04</span>
+        <h2>Toolkit</h2>
+        <span class="sec-rule"></span>
+        <span class="sec-cap">Daily Drivers</span>
+      </div>
+      <div class="toolkit-grid">
+        <div class="tool-row">
+          <div class="tool-label">Languages</div>
+          <div class="tool-chips">
+            <span class="tool-pill"><i class="dot-1"></i>Python</span>
+            <span class="tool-pill"><i class="dot-1"></i>C</span>
+            <span class="tool-pill"><i class="dot-1"></i>TypeScript</span>
+            <span class="tool-pill"><i class="dot-1"></i>JavaScript</span>
+            <span class="tool-pill"><i class="dot-1"></i>SQL</span>
+            <span class="tool-pill"><i class="dot-1"></i>Rust</span>
+          </div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-label">Web</div>
+          <div class="tool-chips">
+            <span class="tool-pill"><i class="dot-2"></i>React</span>
+            <span class="tool-pill"><i class="dot-2"></i>Next.js</span>
+            <span class="tool-pill"><i class="dot-2"></i>FastAPI</span>
+            <span class="tool-pill"><i class="dot-2"></i>Supabase</span>
+            <span class="tool-pill"><i class="dot-2"></i>Prisma</span>
+          </div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-label">Ship</div>
+          <div class="tool-chips">
+            <span class="tool-pill"><i class="dot-3"></i>Git</span>
+            <span class="tool-pill"><i class="dot-3"></i>Vercel</span>
+            <span class="tool-pill"><i class="dot-3"></i>Railway</span>
+            <span class="tool-pill"><i class="dot-3"></i>Cloudflare Workers</span>
+            <span class="tool-pill"><i class="dot-3"></i>OpenRouter</span>
+          </div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-label">Hardware</div>
+          <div class="tool-chips">
+            <span class="tool-pill"><i class="dot-4"></i>ESP32 Sensor Nodes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Find Me -->
+    <section class="sec reveal" id="contact">
+      <div class="sec-head">
+        <span class="sec-accent a1"></span>
+        <span class="sec-num a1">05</span>
+        <h2>Find Me</h2>
+        <span class="sec-rule"></span>
+        <span class="sec-cap">Connect</span>
+      </div>
+      <footer class="footer-card">
+        <p>If you have an internship that needs someone who ships and can defend the design afterwards, message me on LinkedIn.</p>
+        <div class="footer-links">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/francisreubenr" target="_blank" rel="noreferrer">Message on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <div class="shortcut-hint">Press <kbd>T</kbd> anytime to switch between BMW M Ethereal and Google Editorial</div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const brandToggle = document.getElementById('brandToggle');
+      const surfaceToggle = document.getElementById('surfaceToggle');
+
+      // Initialize from query param or saved preference (default: bmw + dark)
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = params.get('theme');
+      const savedBrand = (qTheme === 'google' || qTheme === 'bmw')
+        ? qTheme
+        : (localStorage.getItem('fr-brand') || 'bmw');
+      const savedSurface = localStorage.getItem('fr-surface') || 'dark';
+
+      function setBrand(brand) {
+        root.dataset.brand = brand;
+        brandToggle.setAttribute('aria-checked', String(brand === 'google'));
+        try { localStorage.setItem('fr-brand', brand); } catch (_) {}
+      }
+
+      function setSurface(surface) {
+        root.dataset.surface = surface;
+        try { localStorage.setItem('fr-surface', surface); } catch (_) {}
+      }
+
+      setBrand(savedBrand);
+      setSurface(savedSurface);
+
+      brandToggle.addEventListener('click', () => {
+        setBrand(root.dataset.brand === 'bmw' ? 'google' : 'bmw');
+      });
+
+      surfaceToggle.addEventListener('click', () => {
+        setSurface(root.dataset.surface === 'dark' ? 'light' : 'dark');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 't' || e.key === 'T') {
+          setBrand(root.dataset.brand === 'bmw' ? 'google' : 'bmw');
+        }
+      });
+
+      // Pointer-reactive card spotlight
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Scroll reveal observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Subtle ethereal drifting starlight particles for BMW M mode
+      const canvas = document.getElementById('starCanvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(44, Math.floor((canvas.width * canvas.height) / 36000));
+        particles = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.8 + Math.random() * 1.4,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.06 - Math.random() * 0.12,
+          phase: Math.random() * Math.PI * 2,
+          tint: i % 5 === 0 ? '#5CE1FF' : (i % 7 === 0 ? '#FF4D6D' : '#E2E8F0')
+        }));
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      function tick(ts) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (root.dataset.brand === 'bmw') {
+          const light = root.dataset.surface === 'light';
+          for (const p of particles) {
+            p.x = (p.x + p.vx + canvas.width) % canvas.width;
+            p.y = (p.y + p.vy + canvas.height) % canvas.height;
+            const alpha = (0.18 + 0.48 * (0.5 + 0.5 * Math.sin(ts * 0.0014 + p.phase))) * (light ? 0.45 : 1);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = light && p.tint === '#E2E8F0' ? '#00A0E3' : p.tint;
+            ctx.globalAlpha = alpha;
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        if (!reducedMotion) requestAnimationFrame(tick);
+      }
+
+      if (!reducedMotion) requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
