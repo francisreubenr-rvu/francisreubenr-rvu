@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" width="900" height="268" role="img" aria-label="Francis Reuben R, B.Tech CSE (Data Science) at RV University">
+  <defs>
+    <clipPath id="banner-clip">
+      <rect x="1" y="1" width="898" height="266" rx="16" />
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161B22" />
+      <stop offset="100%" stop-color="#0D1117" />
+    </linearGradient>
+    <linearGradient id="google-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="12.5%" stop-color="#EA4335" />
+      <stop offset="25%" stop-color="#FBBC05" />
+      <stop offset="37.5%" stop-color="#34A853" />
+      <stop offset="50%" stop-color="#4285F4" />
+      <stop offset="62.5%" stop-color="#EA4335" />
+      <stop offset="75%" stop-color="#FBBC05" />
+      <stop offset="87.5%" stop-color="#34A853" />
+      <stop offset="100%" stop-color="#4285F4" />
+    </linearGradient>
+    <radialGradient id="orbit-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#34A853" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#262C36" />
+    </pattern>
+    <linearGradient id="grid-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+    </linearGradient>
+    <mask id="grid-mask">
+      <rect width="900" height="268" fill="url(#grid-fade)" />
+    </mask>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .spectrum { animation: slideBar 8s linear infinite; }
+    .pulse-ring { animation: statusPulse 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+    .spin-cw-24 { animation: spinCW 24s linear infinite; }
+    .spin-ccw-18 { animation: spinCCW 18s linear infinite; }
+    .spin-ccw-40 { animation: spinCCW 40s linear infinite; }
+    .spin-cw-28 { animation: spinCW 28s linear infinite; }
+    .core-breathe { animation: breathe 3.6s ease-in-out infinite; }
+    .seg-1 { animation: segWave 4.4s ease-in-out infinite 0s; }
+    .seg-2 { animation: segWave 4.4s ease-in-out infinite 0.55s; }
+    .seg-3 { animation: segWave 4.4s ease-in-out infinite 1.1s; }
+    .seg-4 { animation: segWave 4.4s ease-in-out infinite 1.65s; }
+    @keyframes slideBar {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-900px); }
+    }
+    @keyframes statusPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      75% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes spinCW {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes segWave {
+      0%, 100% { opacity: 0.65; }
+      35% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spectrum, .pulse-ring, .spin-cw-24, .spin-ccw-18, .spin-ccw-40, .spin-cw-28, .core-breathe, .seg-1, .seg-2, .seg-3, .seg-4 {
+        animation: none;
+      }
+    }
+  </style>
+
+  <g clip-path="url(#banner-clip)">
+    <rect x="0" y="0" width="900" height="268" fill="url(#bg-grad)" />
+    <rect x="0" y="0" width="900" height="268" fill="url(#dot-grid)" mask="url(#grid-mask)" />
+    <circle cx="742" cy="138" r="126" fill="url(#orbit-glow)" />
+
+    <!-- Animated 4-color top Google spectrum bar -->
+    <rect class="spectrum" x="0" y="1" width="1800" height="4" fill="url(#google-bar)" />
+
+    <!-- Status pill -->
+    <rect x="44" y="34" width="318" height="26" rx="13" fill="#0D1117" stroke="#30363D" stroke-width="1" />
+    <g transform="translate(61, 47)">
+      <circle class="pulse-ring" cx="0" cy="0" r="4" fill="#34A853" />
+      <circle cx="0" cy="0" r="3.6" fill="#34A853" />
+    </g>
+    <text x="75" y="51" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#9AA0A6">OPEN TO INTERNSHIPS  /  BENGALURU, IN</text>
+
+    <!-- Primary heading -->
+    <text x="44" y="112" class="sans" font-size="42" font-weight="700" letter-spacing="-1.1" fill="#F1F3F4">Francis Reuben R</text>
+
+    <!-- 4-color Google signature accent bar -->
+    <rect class="seg-1" x="44" y="128" width="46" height="4" rx="2" fill="#4285F4" />
+    <rect class="seg-2" x="96" y="128" width="32" height="4" rx="2" fill="#EA4335" />
+    <rect class="seg-3" x="134" y="128" width="24" height="4" rx="2" fill="#FBBC05" />
+    <rect class="seg-4" x="164" y="128" width="38" height="4" rx="2" fill="#34A853" />
+
+    <!-- Subtitle -->
+    <text x="44" y="166" class="sans" font-size="16" font-weight="500" fill="#9AA0A6">B.Tech CSE (Data Science) at RV University</text>
+
+    <!-- Domain micro-pills -->
+    <g transform="translate(44, 186)">
+      <rect x="0" y="0" width="90" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1" />
+      <circle cx="14" cy="12" r="3.2" fill="#4285F4" />
+      <text x="24" y="15.5" class="mono" font-size="11" font-weight="500" fill="#F1F3F4">Software</text>
+
+      <rect x="98" y="0" width="90" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1" />
+      <circle cx="112" cy="12" r="3.2" fill="#EA4335" />
+      <text x="122" y="15.5" class="mono" font-size="11" font-weight="500" fill="#F1F3F4">Security</text>
+
+      <rect x="196" y="0" width="142" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1" />
+      <circle cx="210" cy="12" r="3.2" fill="#FBBC05" />
+      <text x="220" y="15.5" class="mono" font-size="11" font-weight="500" fill="#F1F3F4">Machine Learning</text>
+
+      <rect x="346" y="0" width="118" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1" />
+      <circle cx="360" cy="12" r="3.2" fill="#34A853" />
+      <text x="370" y="15.5" class="mono" font-size="11" font-weight="500" fill="#F1F3F4">Embedded IoT</text>
+    </g>
+
+    <!-- Footer metadata line -->
+    <text x="44" y="242" class="mono" font-size="10.5" fill="#7D8590">francisreubenr-rvu  /  ship early, rebuild until it holds</text>
+
+    <!-- Right kinetic Google-palette orbital emblem -->
+    <g transform="translate(742, 138)">
+      <!-- Subtle architectural reticle -->
+      <line x1="-98" y1="0" x2="98" y2="0" stroke="#30363D" stroke-width="1" stroke-opacity="0.45" />
+      <line x1="0" y1="-98" x2="0" y2="98" stroke="#30363D" stroke-width="1" stroke-opacity="0.45" />
+
+      <!-- Concentric tracks -->
+      <circle cx="0" cy="0" r="82" fill="none" stroke="#30363D" stroke-width="1" />
+      <g class="spin-ccw-40">
+        <circle cx="0" cy="0" r="58" fill="none" stroke="#30363D" stroke-width="1.2" stroke-dasharray="4 7" />
+      </g>
+      <circle cx="0" cy="0" r="35" fill="none" stroke="#30363D" stroke-width="1" />
+
+      <!-- Outer orbit: Blue and Red nodes -->
+      <g class="spin-cw-24">
+        <circle cx="82" cy="0" r="11" fill="#4285F4" fill-opacity="0.14" />
+        <circle cx="82" cy="0" r="5.2" fill="#4285F4" />
+        <circle cx="-82" cy="0" r="11" fill="#EA4335" fill-opacity="0.14" />
+        <circle cx="-82" cy="0" r="5.2" fill="#EA4335" />
+      </g>
+
+      <!-- Middle orbit: Yellow and Green nodes -->
+      <g class="spin-ccw-18">
+        <circle cx="0" cy="-58" r="10" fill="#FBBC05" fill-opacity="0.14" />
+        <circle cx="0" cy="-58" r="4.8" fill="#FBBC05" />
+        <circle cx="0" cy="58" r="10" fill="#34A853" fill-opacity="0.14" />
+        <circle cx="0" cy="58" r="4.8" fill="#34A853" />
+      </g>
+
+      <!-- Inner 4-color segmented arc ring (r=22) -->
+      <g class="spin-cw-28">
+        <path d="M 4 -21.6 A 22 22 0 0 1 21.6 -4" fill="none" stroke="#4285F4" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M 21.6 4 A 22 22 0 0 1 4 21.6" fill="none" stroke="#34A853" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M -4 21.6 A 22 22 0 0 1 -21.6 4" fill="none" stroke="#FBBC05" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M -21.6 -4 A 22 22 0 0 1 -4 -21.6" fill="none" stroke="#EA4335" stroke-width="3.6" stroke-linecap="round" />
+      </g>
+
+      <!-- Center core -->
+      <circle class="core-breathe" cx="0" cy="0" r="5" fill="#F1F3F4" />
+    </g>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="1" y="1" width="898" height="266" rx="16" fill="none" stroke="#30363D" stroke-width="1" />
+</svg>

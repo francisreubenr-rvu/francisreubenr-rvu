@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 10" width="900" height="10" role="presentation">
+  <defs>
+    <clipPath id="div-clip">
+      <rect x="0" y="4" width="900" height="2" rx="1" />
+    </clipPath>
+    <linearGradient id="div-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0" />
+      <stop offset="22%" stop-color="#4285F4" stop-opacity="0.9" />
+      <stop offset="42%" stop-color="#EA4335" stop-opacity="0.9" />
+      <stop offset="62%" stop-color="#FBBC05" stop-opacity="0.9" />
+      <stop offset="82%" stop-color="#34A853" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#34A853" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style>
+    .beam { animation: sweep 6.5s ease-in-out infinite; }
+    @keyframes sweep {
+      0% { transform: translateX(-260px); }
+      100% { transform: translateX(920px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .beam { animation: none; }
+    }
+  </style>
+  <rect x="0" y="4.25" width="900" height="1.5" rx="0.75" fill="#262C36" />
+  <g clip-path="url(#div-clip)">
+    <rect class="beam" x="0" y="3.5" width="260" height="3" fill="url(#div-beam)" />
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 44" width="900" height="44" role="img" aria-label="Selected Work">
+  <defs>
+    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA4335" stop-opacity="0" />
+      <stop offset="50%" stop-color="#EA4335" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#EA4335" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="rule-clip">
+      <rect x="204" y="20" width="540" height="4" rx="2" />
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .bar-pulse { animation: barPulse 3.2s ease-in-out infinite; }
+    .glint { animation: scanRule 5.5s ease-in-out infinite; }
+    @keyframes barPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes scanRule {
+      0% { transform: translateX(64px); }
+      100% { transform: translateX(764px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-pulse, .glint { animation: none; }
+    }
+  </style>
+
+  <rect class="bar-pulse" x="0" y="11" width="4" height="22" rx="2" fill="#EA4335" />
+  <rect x="14" y="11" width="32" height="22" rx="6" fill="#EA4335" fill-opacity="0.12" />
+  <text x="30" y="25.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#D93025">02</text>
+  <text x="58" y="28" class="sans" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#202124">Selected Work</text>
+
+  <rect x="204" y="21.5" width="540" height="1.5" rx="0.75" fill="#DADCE0" />
+  <g clip-path="url(#rule-clip)">
+    <rect class="glint" x="0" y="21" width="130" height="2.5" rx="1.25" fill="url(#scan-grad)" />
+  </g>
+
+  <text x="898" y="25.5" text-anchor="end" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#70757A">SHIPPED SYSTEMS</text>
+</svg>

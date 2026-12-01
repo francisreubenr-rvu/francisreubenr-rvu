@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 110" width="900" height="110" role="img" aria-label="If you have an internship that needs someone who ships and can defend the design afterwards, message me on LinkedIn.">
+  <defs>
+    <clipPath id="footer-clip">
+      <rect x="1" y="1" width="898" height="108" rx="14" />
+    </clipPath>
+    <linearGradient id="footer-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="12.5%" stop-color="#EA4335" />
+      <stop offset="25%" stop-color="#FBBC05" />
+      <stop offset="37.5%" stop-color="#34A853" />
+      <stop offset="50%" stop-color="#4285F4" />
+      <stop offset="62.5%" stop-color="#EA4335" />
+      <stop offset="75%" stop-color="#FBBC05" />
+      <stop offset="87.5%" stop-color="#34A853" />
+      <stop offset="100%" stop-color="#4285F4" />
+    </linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .bar { animation: slideFooter 9s linear infinite; }
+    .d1 { animation: dotBounce 2.6s ease-in-out infinite 0s; }
+    .d2 { animation: dotBounce 2.6s ease-in-out infinite 0.2s; }
+    .d3 { animation: dotBounce 2.6s ease-in-out infinite 0.4s; }
+    .d4 { animation: dotBounce 2.6s ease-in-out infinite 0.6s; }
+    @keyframes slideFooter {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-900px); }
+    }
+    @keyframes dotBounce {
+      0%, 100% { transform: translateY(0px); opacity: 0.7; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .d1, .d2, .d3, .d4 { animation: none; }
+    }
+  </style>
+  <g clip-path="url(#footer-clip)">
+    <rect x="0" y="0" width="900" height="110" fill="#161B22" />
+    <text x="450" y="36" text-anchor="middle" class="sans" font-size="14" font-weight="500" fill="#F1F3F4">If you have an internship that needs someone who ships</text>
+    <text x="450" y="57" text-anchor="middle" class="sans" font-size="14" font-weight="500" fill="#9AA0A6">and can defend the design afterwards, message me on LinkedIn.</text>
+    <circle class="d1" cx="423" cy="82" r="3.6" fill="#4285F4" />
+    <circle class="d2" cx="441" cy="82" r="3.6" fill="#EA4335" />
+    <circle class="d3" cx="459" cy="82" r="3.6" fill="#FBBC05" />
+    <circle class="d4" cx="477" cy="82" r="3.6" fill="#34A853" />
+    <rect class="bar" x="0" y="106" width="1800" height="3.5" fill="url(#footer-bar)" />
+  </g>
+  <rect x="1" y="1" width="898" height="108" rx="14" fill="none" stroke="#30363D" stroke-width="1" />
+</svg>
