@@ -103,10 +103,16 @@ def quorum():
         a=TAU*t; l.location=(.30*math.cos(a),.30*math.sin(a),.62)
         for i,(o,q,h) in enumerate(S): o.location.z=.16+h/2-.02+.10*(.5+.5*math.sin(a-q)); 
     return pose
+def wipe(T,dm,bs,off):
+    """Orange crosses the slab as a hard edge instead of a fade, which would turn the marble pink."""
+    N=T.nodes.new; L=T.links.new; a=N('ShaderNodeAttribute'); a.attribute_name='rest'; x=N('ShaderNodeSeparateXYZ'); L(a.outputs['Vector'],x.inputs[0]); r=[]
+    for nm in ('on','off'):
+        e=N('ShaderNodeValue'); e.name=nm; q=N('ShaderNodeMath'); q.operation='SUBTRACT'; L(e.outputs[0],q.inputs[0]); L(x.outputs[0],q.inputs[1]); m=N('ShaderNodeMath'); m.operation='MULTIPLY'; m.use_clamp=True; L(q.outputs[0],m.inputs[0]); m.inputs[1].default_value=40; r.append(m.outputs[0])
+    d=N('ShaderNodeMath'); d.operation='SUBTRACT'; d.use_clamp=True; L(r[0],d.inputs[0]); L(r[1],d.inputs[1]); L(d.outputs[0],dm.inputs[0]); L(d.outputs[0],bs.inputs['Emission Strength'])
 def takeoff():
     M=marble(scale=1.0,rough=.3); plinth(2.3,2.3,.2); n=6; S=[]
     for i in range(n):
-        mm=M.copy(); bs=mm.node_tree.nodes['Principled BSDF']; bs.inputs['Emission Color'].default_value=(*ORG,1); dm=mm.node_tree.nodes.new('ShaderNodeMix'); dm.name='dim'; dm.data_type='RGBA'; lk=bs.inputs['Base Color'].links[0].from_socket; mm.node_tree.links.new(lk,dm.inputs[6]); dm.inputs[7].default_value=(.01,.001,0,1); mm.node_tree.links.new(dm.outputs[2],bs.inputs['Base Color']); o=box((1.75,.075,1.18),(0,0,0),mm,.03,4); a=o.data.attributes['rest']; k=len(o.data.vertices); c=np.empty(k*3); o.data.vertices.foreach_get('co',c); a.data.foreach_set('vector',(c.reshape(-1,3)+i*2.1).ravel()); S.append((o,mm))
+        mm=M.copy(); bs=mm.node_tree.nodes['Principled BSDF']; bs.inputs['Emission Color'].default_value=(*ORG,1); dm=mm.node_tree.nodes.new('ShaderNodeMix'); dm.name='dim'; dm.data_type='RGBA'; lk=bs.inputs['Base Color'].links[0].from_socket; mm.node_tree.links.new(lk,dm.inputs[6]); dm.inputs[7].default_value=(.01,.001,0,1); mm.node_tree.links.new(dm.outputs[2],bs.inputs['Base Color']); wipe(mm.node_tree,dm,bs,i*2.1); o=box((1.75,.075,1.18),(0,0,0),mm,.03,4); a=o.data.attributes['rest']; k=len(o.data.vertices); c=np.empty(k*3); o.data.vertices.foreach_get('co',c); a.data.foreach_set('vector',(c.reshape(-1,3)+i*2.1).ravel()); S.append((o,mm))
     l=point((0,-1.0,1.0),0,.2); e=lambda x: x*x*x*(x*(6*x-15)+10)
     def pose(t):
         # one full loop moves each slab one slot; the front one flies up, over and behind
@@ -115,7 +121,7 @@ def takeoff():
             if s<=n-1: y=.95-.40*s; z=.80; rx=-.10; em=max(0,min(1,(s-(n-2)-.55)/.4))
             else:
                 f=s-(n-1); y=.95-.40*(n-1)*(1-f); z=.80+1.12*math.sin(math.pi*f)**.9; rx=-.10-.0*f; em=1-min(1,max(0,f-.30)*5)
-            o.location=(0+.0*s,y,z); o.rotation_euler=(rx,0,0); bs=mm.node_tree.nodes['Principled BSDF']; bs.inputs['Emission Strength'].default_value=em; bs.inputs['Specular IOR Level'].default_value=.5*(1-em); nm=[q for q in mm.node_tree.nodes if q.type=='MIX' and q.name=='dim'][0]; nm.inputs[0].default_value=em
+            o.location=(0+.0*s,y,z); o.rotation_euler=(rx,0,0); nd=mm.node_tree.nodes; q=lambda v:i*2.1-.95+1.9*v; nd['on'].outputs[0].default_value=q(em if s<=n-1 else 1); nd['off'].outputs[0].default_value=q(0 if s<=n-1 else 1-em); nd['Principled BSDF'].inputs['Specular IOR Level'].default_value=.5*(1-em)
     return pose
 def strings():
     M=marble(); K=solid((.62,.61,.60),.22,1.); plinth(3.3,1.55,.2)

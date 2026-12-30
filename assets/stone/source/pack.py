@@ -28,7 +28,7 @@ def make(n,ms=50,q=None):
         B,F_=lay(dk); C={}
         for i in set(o): C[i]=comp(Image.open(f'{FR}{n}/{i:03d}.png').convert('RGBA'),B,F_,dk,size)
         th='dark' if dk else 'light'; fs=[C[i] for i in o]
-        fs[0].save(f'{OUT}{name}-{th}.webp',save_all=True,append_images=fs[1:],duration=ms,loop=0,quality=q,method=4,minimize_size=False,kmin=9,kmax=60)
+        fs[0].save(f'{OUT}{name}-{th}.webp',save_all=True,append_images=fs[1:],duration=ms,loop=0,quality=q,method=4,minimize_size=False,kmin=3,kmax=5)
         si={'hero':44,'feather':58}.get(n,STILL.get(n)); C[si].save(f'{OUT}{name}-{th}-still.webp',quality=86,method=6)
         print(name,th,os.path.getsize(f'{OUT}{name}-{th}.webp')//1024,'KB',flush=True)
 if __name__=='__main__':
