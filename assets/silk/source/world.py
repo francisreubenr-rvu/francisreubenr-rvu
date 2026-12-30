@@ -6,8 +6,8 @@ OBJ = [(0,'#c93a72'),(.2,'#ea4f72'),(.42,'#ff7358'),(.62,'#ffa64f'),(.76,'#ffd67
 PAL = {
  'dark': dict(bg='#0d1117', ink='#fff7e8', dim='#c3cbe6', silk=SILK, obj=OBJ, water='#5fdcd3', w2='#ffc56e',
    ball=[(0,'#fffef6'),(.38,'#fff0d8'),(.66,'#ffd0c4'),(.88,'#f5a3cf'),(1,'#c79bf0')], halo='#ffb3d1', sky=[(0,'#4cc3f0'),(.55,'#bdeefa'),(1,'#fff3cf')], cloud='#ffffff', orb='#ffd54a',
-   frame='#fff7e8', frame2='#f3cdb4', leaf='#ff7f5c', leaf2='#ec4d74', spill='#ffd0a6', night=False, gold='#ffcc4d', stone=['#fff8ec','#ffdcc4','#eeb0a4'],
-   glow='#ffb27d', drift='#c9c2ff', well=[(0,'#7be6d8'),(1,'#1f8fb0')], leafy='#5fd49a', bird='#fff7e8'),
+   frame='#fff7e8', frame2='#f3cdb4', leaf='#ff7f5c', leaf2='#ec4d74', spill='#ff9ad2', night=False, gold='#ffcc4d', stone=['#fff8ec','#ffdcc4','#eeb0a4'],
+   glow='#ff6fb8', drift='#c9c2ff', well=[(0,'#7be6d8'),(1,'#1f8fb0')], leafy='#5fd49a', bird='#fff7e8'),
  'light': dict(bg='#ffffff', ink='#33237a', dim='#7d78a8', silk=SILK, obj=OBJ, water='#22b3b5', w2='#ff7f50',
    ball=[(0,'#fffef0'),(.35,'#fff3b0'),(.66,'#ffd84f'),(.9,'#ffb23e'),(1,'#ff9340')], halo='#ffdf6b', sky=[(0,'#6a5be0'),(.45,'#c77be6'),(.75,'#ff9bb0'),(1,'#ffdc9a')], cloud='#ffd9e6', orb='#fff6d8',
    frame='#33237a', frame2='#6a57c4', leaf='#2fd0c4', leaf2='#159aa8', spill='#ff9fc0', night=True, gold='#ffb52e', stone=['#fff8ee','#ffdcc2','#f6b59b'],
@@ -95,7 +95,7 @@ def sphere(cx, cy, r, id='m', dur=18, pal=None, halo=0):
 def cloudlet(cx, cy, k, id, sway=90, dur=22, ph=0, op=.6):
     """A soft bank of cloud, flat underneath, drifting to and fro."""
     q = [(-1.1,0),(-.98,-.2),(-.72,-.3),(-.5,-.52),(-.18,-.62),(.08,-.46),(.34,-.6),(.66,-.42),(.8,-.2),(1.06,-.14),(1.14,0)]
-    d = lin(id, [(0,P['drift'],min(1,op*(1.25 if TH=='dark' else 1))),(1,P['drift'],0)], 0, 0, 0, 1)
+    d = lin(id, [(0,'#fff1f9',.96),(.45,'#d9c9ff',.94),(1,'#8f8cf5',.9)] if TH=='dark' else [(0,P['drift'],op),(1,P['drift'],0)], 0, 0, 0, 1)
     return d, el('path', f'd="{path_d(*spline([(cx+a*k, cy+b*k*.75) for a, b in q]))}z" fill="url(#{id})"', tosc('translate', f'{-sway} 0', f'{sway} 0', dur, ph))
 
 def birds(pts, dur=3.2):
