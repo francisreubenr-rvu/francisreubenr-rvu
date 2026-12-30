@@ -125,11 +125,21 @@ def takeoff():
     return svg(W, H, k+k2+ripples(800, 930, 240, 640, 4, 16, .1, w=4, op=.7)+sparks([(700,150,26),(130,180,20),(1480,470,22),(560,250,18)])+back+s+front+plane, d, 'TakeOff')
 
 def strings():
-    """Six strings over a well with a moon at the bottom. Four fingertips ride the waves."""
-    cx, cy, R = 800, 470, 330; d = rad('ho', P['well'])+'<clipPath id="h"><circle cx="800" cy="470" r="330"/></clipPath>'
-    dm, m = sphere(cx, cy+70, 150, 'm', pal=[(0,'#fffef0'),(.4,'#fff0a0'),(.75,'#ffcf4a'),(1,'#ff9a45')]); d += dm; b = ''
-    for i, r in enumerate((432, 408, 384, 360)): b += el('circle', f'cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{S(.25+.17*i)}" stroke-width="{[8,16,16,8][i]}" stroke-dasharray="{["2 20","60 14","22 9","2 14"][i]}" stroke-linecap="{["round","butt","butt","round"][i]}"', tseq('rotate', [f'0 {cx} {cy}', f'{[360,-360][i%2]} {cx} {cy}'], [90,120,100,80][i]))
-    b += g(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#ho)"/>'+ripples(cx, cy+75, 150, 420, 4, 12, .5, col='#ffffff', w=4, op=.8)+m, 'clip-path="url(#h)"')+f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{P["ink"]}" stroke-width="9"/>'
+    """Six strings over a sound hole with a sunrise at sea inside it. Four fingertips ride the waves."""
+    cx, cy, R = 800, 470, 330; hz = cy+95; sx = cx+90
+    d = '<clipPath id="h"><circle cx="800" cy="470" r="330"/></clipPath><clipPath id="hs"><path d="M400 100H1200V%dH400z"/></clipPath><clipPath id="hw"><path d="M400 %dH1200V900H400z"/></clipPath>' % (hz, hz)
+    d += lin('sky', [(0,'#8d7bf2'),(.35,'#ff8fc0'),(.7,'#ffc48f'),(1,'#fff0b8')], 0, 0, 0, 1)+lin('sea', [(0,'#a6f3e4'),(.4,'#3fc9cc'),(1,'#2f8fd6')], 0, 0, 0, 1)
+    d += rad('sg', [(0,'#fffbe0',.95),(.5,'#fff0b0',.4),(1,'#fff0b0',0)]); b = ''
+    dm, m = sphere(sx, hz, 128, 'm', pal=[(0,'#fffef0'),(.4,'#fff0a0'),(.75,'#ffcf4a'),(1,'#ff9a45')]); d += dm
+    for i, r in enumerate((392, 362)): b += el('circle', f'cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{S(.3+.3*i)}" stroke-width="{[14,8][i]}" stroke-dasharray="{["60 14","2 20"][i]}" stroke-linecap="{["butt","round"][i]}"', tseq('rotate', [f'0 {cx} {cy}', f'{[360,-360][i]} {cx} {cy}'], [120,90][i]))
+    rise = tosc('translate', '0 26', '0 -26', 9)
+    cl = lambda x, y, k: f'<path transform="translate({x} {y}) scale({k})" d="M-90 0Q-88 -26 -56 -26Q-46 -58 -8 -52Q18 -78 46 -48Q86 -44 90 0z" fill="#ffffff" opacity=".88"/>'
+    sky = f'<rect x="{cx-R}" y="{cy-R}" width="{2*R}" height="{hz-cy+R}" fill="url(#sky)"/><circle cx="{sx}" cy="{hz}" r="300" fill="url(#sg)"/>'+g(g(m, '', rise), 'clip-path="url(#hs)"')
+    sky += g(cl(640, 395, .95), '', tosc('translate', '-26 0', '26 0', 14))+g(cl(930, 285, .7), '', tosc('translate', '22 0', '-22 0', 17))
+    sea = f'<rect x="{cx-R}" y="{hz}" width="{2*R}" height="{cy+R-hz}" fill="url(#sea)"/>'
+    for i in range(6):
+        w = 118-13*i; sea += g(f'<path d="M{sx-w} {hz+22+36*i}H{sx+w}" stroke="#fff3b0" stroke-width="{12-i}" stroke-linecap="round" opacity="{.95-.11*i:.2f}"/>', '', tosc('translate', f'{-14-3*i} 0', f'{14+3*i} 0', 5, -i/6))
+    b += g(sky+g(sea, 'clip-path="url(#hw)"'), 'clip-path="url(#h)"')+f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{P["ink"]}" stroke-width="9"/>'
     ys = [cy-215+86*i for i in range(6)]
     def yy(i, u, p): return ys[i]+(30-2*i)*math.sin(math.pi*u)*math.sin(TAU*(u*(1.5+.25*i)-p+i*.17))+5*math.sin(math.pi*u)*math.sin(TAU*(u*4+2*p))
     u = np.linspace(0, 1, 15)

@@ -104,7 +104,7 @@
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/strings-guitar-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/strings-guitar-dark.svg" />
-          <img src="assets/silk/strings-guitar-light.svg" alt="Six guitar strings rippling over a well with a sun in it. Opens the strings-guitar repository." width="100%" />
+          <img src="assets/silk/strings-guitar-light.svg" alt="Six guitar strings rippling over a round window with a sunrise at sea. Opens the strings-guitar repository." width="100%" />
         </picture>
       </a>
       <br /><strong><a href="https://github.com/francisreubenr-rvu/strings-guitar">strings-guitar</a></strong><br />
