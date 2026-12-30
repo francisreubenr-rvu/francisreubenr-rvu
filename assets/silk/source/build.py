@@ -5,8 +5,8 @@ import os, re, sys, world, kit, hero, strips, objects
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 JOBS = {'hero': (hero.hero, (), 3.5), 'river': (strips.river, (), 4), 'hello': (strips.foot, (), 3)}   # name: function, args, second to freeze
 JOBS |= {f'head-{k}': (strips.head, (k,), 3) for k in strips.H}
-JOBS |= {n: (getattr(objects, f), (), t) for n, f, t in (('emet','emet',2.6),('verdict-room','verdict',7.5),('suzune','suzune',3),('quorum','quorum',3),
-    ('coders-zone','coders',3.4),('strings-guitar','strings',3),('marque','marque',3),('stonks','stonks',3))}
+JOBS |= {n: (getattr(objects, f), (), t) for n, f, t in (('emet','emet',5),('verdict-room','verdict',7.5),('suzune','suzune',3),('quorum','quorum',3),
+    ('takeoff','takeoff',3),('strings-guitar','strings',3),('marque','marque',3),('stonks','stonks',3))}
 
 def draw(name, th, T):
     f, a, t = JOBS[name]; world.use(th); kit.T = t if T else None

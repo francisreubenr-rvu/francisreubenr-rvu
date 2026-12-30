@@ -1,13 +1,17 @@
 """Shared world: palettes, silk paint, door, water, sphere."""
 from kit import *
 import kit
+SILK = [(0,'#ff4f86'),(.17,'#ff6a66'),(.36,'#ff8c4a'),(.54,'#ffb84a'),(.68,'#ffe188'),(.77,'#fffbe8'),(.87,'#9be8d6'),(1,'#38bfcb')]
+OBJ = [(0,'#c93a72'),(.2,'#ea4f72'),(.42,'#ff7358'),(.62,'#ffa64f'),(.76,'#ffd67c'),(.84,'#fff4d2'),(.93,'#ffbb62'),(1,'#f8686a')]
 PAL = {
- 'dark': dict(bg='#0d1117', ink='#f7eee1', dim='#9aa7ad', silk=[(0,'#2a0f2e'),(.2,'#7c1f45'),(.42,'#e2543c'),(.62,'#ff9a55'),(.76,'#ffd9a0'),(.84,'#fff4df'),(.93,'#ff9f63'),(1,'#a83a42')],
-   water='#4fb3b0', w2='#ffb36b', ball=[(0,'#fffaf0'),(.35,'#e9e2d4'),(.62,'#8fb0b3'),(.85,'#2f5f6b'),(1,'#123039')], rim='#bfe6e2',
-   sky=[(0,'#5fb7d4'),(.55,'#bfe5e6'),(1,'#fff0cf')], cloud='#ffffff', orb='#ffcf5c', frame='#f7eee1', frame2='#b9a99a', leaf='#e2543c', leaf2='#8c2740', spill='#ffe7b5', night=False, line='#f7eee1', deep='#16323a', gold='#ffc46b', stone=['#f3e7d7','#c9b3a2','#7a6a70']),
- 'light': dict(bg='#ffffff', ink='#1d1422', dim='#5d6670', silk=[(0,'#5a1a3f'),(.2,'#a8294a'),(.42,'#ea5a3c'),(.62,'#ff9a55'),(.76,'#ffcf96'),(.84,'#fff0d8'),(.93,'#ff9f63'),(1,'#c4453f')],
-   water='#1f8a8a', w2='#e2703c', ball=[(0,'#fffdf4'),(.3,'#ffe6b0'),(.56,'#ffbf70'),(.8,'#f0834c'),(1,'#c94a3c')], rim='#ffffff',
-   sky=[(0,'#0b1330'),(.6,'#1d3355'),(1,'#3f6f86')], cloud='#5d86a0', orb='#fff3d6', frame='#1d1422', frame2='#4a3a4c', leaf='#1f7f80', leaf2='#0f4a52', spill='#7fc3c4', night=True, line='#1d1422', deep='#d8ecea', gold='#e79a34', stone=['#fff3e4','#e3c7b0','#a98a86']),
+ 'dark': dict(bg='#0d1117', ink='#fff7e8', dim='#c3cbe6', silk=SILK, obj=OBJ, water='#5fdcd3', w2='#ffc56e',
+   ball=[(0,'#fffef6'),(.38,'#fff0d8'),(.66,'#ffd0c4'),(.88,'#f5a3cf'),(1,'#c79bf0')], halo='#ffb3d1', sky=[(0,'#4cc3f0'),(.55,'#bdeefa'),(1,'#fff3cf')], cloud='#ffffff', orb='#ffd54a',
+   frame='#fff7e8', frame2='#f3cdb4', leaf='#ff7f5c', leaf2='#ec4d74', spill='#ffd0a6', night=False, gold='#ffcc4d', stone=['#fff8ec','#ffdcc4','#eeb0a4'],
+   glow='#ffb27d', drift='#c9c2ff', well=[(0,'#7be6d8'),(1,'#1f8fb0')], leafy='#5fd49a', bird='#fff7e8'),
+ 'light': dict(bg='#ffffff', ink='#33237a', dim='#7d78a8', silk=SILK, obj=OBJ, water='#22b3b5', w2='#ff7f50',
+   ball=[(0,'#fffef0'),(.35,'#fff3b0'),(.66,'#ffd84f'),(.9,'#ffb23e'),(1,'#ff9340')], halo='#ffdf6b', sky=[(0,'#6a5be0'),(.45,'#c77be6'),(.75,'#ff9bb0'),(1,'#ffdc9a')], cloud='#ffd9e6', orb='#fff6d8',
+   frame='#33237a', frame2='#6a57c4', leaf='#2fd0c4', leaf2='#159aa8', spill='#ff9fc0', night=True, gold='#ffb52e', stone=['#fff8ee','#ffdcc2','#f6b59b'],
+   glow='#ffc04a', drift='#8fd6f5', well=[(0,'#8df0e2'),(1,'#25a5c4')], leafy='#2fb983', bird='#33237a'),
 }
 P = PAL['dark']; TH = 'dark'
 def use(th):
@@ -45,7 +49,7 @@ def door(x, y, s, id='d', dur=16, leaf=True):
     ox, oy, r = x+w*.12, Tp+h*.34, w*.17
     ins += f'<circle cx="{num(ox)}" cy="{num(oy)}" r="{num(r*3)}" fill="url(#{id}g)"/><circle cx="{num(ox)}" cy="{num(oy)}" r="{num(r)}" fill="{P["orb"]}"/>'
     if P['night']:
-        ins += f'<circle cx="{num(ox-r*.45)}" cy="{num(oy-r*.2)}" r="{num(r*.86)}" fill="#13203f"/>'
+        ins += f'<circle cx="{num(ox-r*.45)}" cy="{num(oy-r*.2)}" r="{num(r*.86)}" fill="#8a68e4"/>'
         rng = np.random.default_rng(4)
         for i in range(16):
             sx, sy = L+w*rng.uniform(.06, .94), Tp+h*rng.uniform(.04, .72)
@@ -74,13 +78,49 @@ def door(x, y, s, id='d', dur=16, leaf=True):
         b += el('circle', f'cy="{num(y-h*.47)}" r="{num(s*.016)}" fill="{P["gold"]}"', osc('cx', num(k0), num(k1), dur))
     return defs, b
 
-def sphere(cx, cy, r, id='m', dur=18):
-    defs = rad(id+'b', P['ball'], .5, .5, .62, .36, .3) if kit.T is not None else \
-        rad(id+'b', P['ball'], .5, .5, .62, .36, .3).replace('</radialGradient>', osc('fx', '.3', '.46', dur)[1]+osc('fy', '.36', '.26', dur, .25)[1]+'</radialGradient>')
+def sphere(cx, cy, r, id='m', dur=18, pal=None, halo=0):
+    pal = pal or P['ball']
+    defs = rad(id+'b', pal, .5, .5, .62, .36, .3) if kit.T is not None else \
+        rad(id+'b', pal, .5, .5, .62, .36, .3).replace('</radialGradient>', osc('fx', '.3', '.46', dur)[1]+osc('fy', '.36', '.26', dur, .25)[1]+'</radialGradient>')
     def sh(p):
         a = np.arange(16)/16*TAU
         k = r*(1+.011*np.sin(2*a+TAU*p)+.009*np.sin(3*a-TAU*p+1))
         return blob_d(np.stack([cx+k*np.cos(a), cy+k*np.sin(a)], 1))
-    b = el('path', f'fill="url(#{id}b)"', flow(sh, dur, 12))
+    b = ''
+    if halo:
+        defs += rad(id+'h', [(0,P['halo'],0),(.66,P['halo'],0),(.72,P['halo'],halo),(1,P['halo'],0)])
+        b += el('circle', f'cx="{num(cx)}" cy="{num(cy)}" fill="url(#{id}h)"', osc('r', num(r*1.24), num(r*1.34), 8))
+    b += el('path', f'fill="url(#{id}b)"', flow(sh, dur, 12))
     return defs, b
+def cloudlet(cx, cy, k, id, sway=90, dur=22, ph=0, op=.6):
+    """A soft bank of cloud, flat underneath, drifting to and fro."""
+    q = [(-1.1,0),(-.98,-.2),(-.72,-.3),(-.5,-.52),(-.18,-.62),(.08,-.46),(.34,-.6),(.66,-.42),(.8,-.2),(1.06,-.14),(1.14,0)]
+    d = lin(id, [(0,P['drift'],min(1,op*(1.25 if TH=='dark' else 1))),(1,P['drift'],0)], 0, 0, 0, 1)
+    return d, el('path', f'd="{path_d(*spline([(cx+a*k, cy+b*k*.75) for a, b in q]))}z" fill="url(#{id})"', tosc('translate', f'{-sway} 0', f'{sway} 0', dur, ph))
+
+def birds(pts, dur=3.2):
+    """Small gulls that beat their wings where they glide."""
+    o = ''
+    for i, (x, y, k) in enumerate(pts):
+        f = lambda w: f'M{num(-50*k)} {num(-w*k)}C{num(-32*k)} {num(-30*k)} {num(-12*k)} {num(-18*k)} 0 0C{num(12*k)} {num(-18*k)} {num(32*k)} {num(-30*k)} {num(50*k)} {num(-w*k)}'
+        o += g(g(el('path', f'fill="none" stroke="{P["bird"]}" stroke-width="{num(9*k**.5,1)}" stroke-linecap="round" stroke-linejoin="round"', osc('d', f(26), f(-12), dur, i*.29)), '', tosc('translate', '-26 14', '26 -14', 9+i, i*.31)), f'transform="translate({x} {y})"')
+    return o
+
+def sparks(pts):
+    """Four-point stars that breathe."""
+    c = [P['gold'], P['silk'][0][1], P['water'], P['silk'][3][1]]; o = ''
+    for i, (x, y, r) in enumerate(pts):
+        d = f'M0 {-r}Q{num(r*.12,1)} {num(-r*.12,1)} {r} 0Q{num(r*.12,1)} {num(r*.12,1)} 0 {r}Q{num(-r*.12,1)} {num(r*.12,1)} {-r} 0Q{num(-r*.12,1)} {num(-r*.12,1)} 0 {-r}z'
+        o += g(el('path', f'd="{d}" fill="{c[i%4]}"', tosc('scale', '1', '.25', 3+i%4*.7, i*.23)), f'transform="translate({x} {y})"')
+    return o
+
+def flowers(pts):
+    """Flowers growing straight out of the water, swaying."""
+    hue = [P['silk'][0][1], P['gold'], '#ff8c4a', '#b78cf5']; o = ''
+    for i, (x, y, h, r) in enumerate(pts):
+        c = hue[i%4]; pet = ''.join(f'<ellipse cx="0" cy="{num(-r*.95)}" rx="{num(r*.5)}" ry="{num(r*.72)}" transform="rotate({a})"/>' for a in range(0, 360, 60))
+        b = f'<path d="M0 0C{num(h*.08)} {num(-h*.4)} {num(-h*.06)} {num(-h*.7)} 0 {-h}" fill="none" stroke="{P["leafy"]}" stroke-width="{num(max(6,r*.2))}" stroke-linecap="round"/><path d="M0 {num(-h*.28)}C{num(h*.2)} {num(-h*.3)} {num(h*.3)} {num(-h*.46)} {num(h*.32)} {num(-h*.6)}C{num(h*.16)} {num(-h*.58)} {num(h*.04)} {num(-h*.48)} 0 {num(-h*.28)}z" fill="{P["leafy"]}"/>'
+        b += f'<g transform="translate(0 {-h})"><g fill="{c}">{pet}</g><circle r="{num(r*.46)}" fill="{"#fff7d6" if c != "#fff7d6" else c}"/></g>'
+        o += g(g(b, '', tosc('rotate', '-5', '6', 5+i%3, i*.21)), f'transform="translate({x} {y})"')
+    return o
 _WORLD = 1

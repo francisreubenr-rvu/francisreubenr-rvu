@@ -3,39 +3,37 @@ from world import *
 from strips import ribbon, hermite
 import world; _WORLD = 1; P = world.P
 W, H = 1600, 1000
-def S(k): return ramp(P['silk'], k)
+def S(k): return ramp(P['obj'], k)
 def water(cx=800, cy=880, r=560, n=4, r0=120, dur=16): return ripples(cx, cy, r0, r, n, dur, .15, w=4, op=.75)
 def poly(p): return 'M'+'L'.join(num(a, 1)+' '+num(b, 1) for a, b in p)+'z'
 
 def emet():
-    """A watching eye over the water. The pupil is a keyhole; now and then it lets a drop fall."""
-    cx, cy, w = 800, 470, 580; d = ''
-    def lids(o, i=0):   # o = openness
-        u = np.linspace(-1, 1, 9); up = [(cx+w*a, cy-(300*o)*(1-a*a)**.9-14*a) for a in u]; lo = [(cx+w*a, cy+(215*(.55+.45*o))*(1-a*a)**1.05-14*a) for a in u]
-        return band_d(np.array(up), np.array(lo))
-    blink = [1, 1.03, 1, .97, 1, .06, 1, 1.02, 1]; tm = [0, .15, .3, .45, .6, .635, .69, .85, 1]
-    op = [lids(b) for b in blink]
-    d += '<clipPath id="e">'+el('path', '', seq('d', op, 14, splines=1, times=tm))+'</clipPath>'
-    d += rad('wh', [(0,'#fffaf0'),(.6,'#f6e6d2'),(1,'#c99a8d')])
-    iris = ''
-    for i in range(9):
-        r = 232-i*20
-        def ring(p, r=r, i=i):
-            a = np.arange(12)/12*TAU; k = r*(1+.035*np.sin(3*a+TAU*p+i*.5)*(i > 0))
-            return blob_d(np.stack([k*np.cos(a), k*np.sin(a)], 1))
-        iris += el('path', f'fill="{S(.08+.095*i)}"', flow(ring, 9, 10))
-    iris += f'<path d="M0 -74a50 50 0 0 1 27 92l24 74h-102l24 -74a50 50 0 0 1 27 -92z" fill="#120a18"/><circle cx="-78" cy="-88" r="26" fill="#fffaf0" opacity=".92"/>'
-    gz = tseq('translate', [f'{a} {b}' for a, b in ((790,455),(900,465),(890,445),(690,460),(705,475),(790,455))], 14, splines=1, times=[0,.16,.36,.52,.63,1])
-    lash = ''
-    for i in range(13):
-        a = -1+2*(i+.5)/13*1; x0 = cx+w*a*.93; y0 = cy-300*(1-(a*.93)**2)**.9-14*a-8; L = 100+22*math.cos(a*2)
-        f = lambda k: line_d([(x0+a*150*q**1.6+k*34*q*q, y0-L*(q*1.25-.25*q*q)) for q in (0, .25, .5, .75, 1)])
-        lash += el('path', f'fill="none" stroke="{S(.35+.4*abs(a))}" stroke-width="9" stroke-linecap="round"', osc('d', f(-1), f(1), 6, i/13))
-    b = water()+lash+g(f'<rect x="150" y="120" width="1300" height="660" fill="url(#wh)"/>'+g(iris, '', gz), 'clip-path="url(#e)"')
-    b += el('path', f'fill="none" stroke="{P["ink"]}" stroke-width="13" stroke-linejoin="round"', seq('d', op, 14, splines=1, times=tm))
-    drop = lambda k, y: f'M800 {num(y-46*k)}C{num(800+10*k)} {num(y-20*k)} {num(800+30*k)} {num(y)} {num(800+30*k)} {num(y+18*k)}C{num(800+30*k)} {num(y+58*k)} {num(800-30*k)} {num(y+58*k)} {num(800-30*k)} {num(y+18*k)}C{num(800-30*k)} {num(y)} {num(800-10*k)} {num(y-20*k)} 800 {num(y-46*k)}z'
-    ys = [(0, 690, .0), (.2, 694, .9), (.26, 704, 1), (.3, 726, 1), (.34, 768, 1), (.38, 830, 1), (.4, 876, .5), (.41, 880, 0), (1, 880, 0)]
-    b += el('path', f'fill="{P["water"]}"', seq('d', [drop(k, y) for _, y, k in ys], 8, times=[a for a, *_ in ys]))
+    """A lighthouse that finds the weak spots before anyone runs aground on them."""
+    cx, ly = 800, 268; d = rad('lb', [(0,'#fff6c4',.95),(.35,P['glow'],.6),(1,P['glow'],0)], cx, ly, 720, units=1)
+    d += rad('gl', [(0,'#fff6c4',.95),(.4,P['glow'],.4),(1,P['glow'],0)])+lin('tw', [(0,P['stone'][1]),(.35,'#ffffff'),(1,P['stone'][1])])+lin('st', [(0,S(.2)),(.4,S(.5)),(1,S(.2))])
+    d += '<clipPath id="t"><path d="M722 356L678 800H922L878 356z"/></clipPath>'
+    def beam(s):    # one half of a turning beam, seen from the side
+        def f(p):
+            a = TAU*(p+(0 if s > 0 else .5)); x = math.cos(a); w = 34+96*abs(x)+70*max(0, math.sin(a))
+            return f'M{cx} {ly-7}L{num(cx+700*x)} {num(ly-w)}Q{num(cx+745*x)} {ly} {num(cx+700*x)} {num(ly+w)}L{cx} {ly+7}z'
+        return el('path', 'fill="url(#lb)"', flow(f, 12, 24))
+    c, k = cloudlet(330, 640, 210, 'c1', 50, 20, 0, .7); c2, k2 = cloudlet(1290, 560, 190, 'c2', 50, 24, .4, .6); d += c+c2
+    b = k+k2+water(cy=890, r=640, r0=230)+beam(1)+beam(-1)
+    b += f'<path d="M560 888C590 800 690 782 800 782S1010 800 1040 888z" fill="{P["leafy"]}"/>'
+    b += '<path d="M722 356L678 800H922L878 356z" fill="url(#tw)"/>'
+    bands = ''
+    for i in range(4):     # stripes that climb the tower like silk
+        def sw(p, i=i):
+            y = 900-(i+p)*160; u = np.linspace(0, 1, 6); A = np.array([(660+280*a, y-70*a+16*math.sin(TAU*(a+p))) for a in u]); return band_d(A, A+[0, 78])
+        v = [sw(j/8) for j in range(9)]; bands += el('path', 'fill="url(#st)"', seq('d', v, 9))
+    b += g(bands, 'clip-path="url(#t)"')
+    b += f'<path d="M756 800v-58a44 44 0 0 1 88 0v58z" fill="#6a57c4"/><circle cx="828" cy="764" r="6" fill="#ffd54a"/><circle cx="800" cy="560" r="26" fill="#6a57c4"/><path d="M690 356h220v-26H690z" fill="{P["ink"]}"/><path d="M716 330v-34M758 330v-34M842 330v-34M884 330v-34M704 294h192" stroke="{P["ink"]}" stroke-width="9" stroke-linecap="round"/>'
+    b += el('circle', f'cx="{cx}" cy="{ly}" fill="url(#gl)"', osc('r', '130', '175', 3))+f'<rect x="750" y="214" width="100" height="116" rx="8" fill="#fff6c4"/><path d="M750 214v116M800 214v116M850 214v116" stroke="{P["ink"]}" stroke-width="9"/><path d="M728 218C740 150 782 132 800 122C818 132 860 150 872 218z" fill="{S(.42)}"/><path d="M800 124V84" stroke="{P["ink"]}" stroke-width="9" stroke-linecap="round"/>'
+    fl = lambda k: f'M804 84C{840} {70-14*k} {868} {92+14*k} 906 {num(80+4*k)}V{num(108+4*k)}C{868} {120+14*k} {840} {98-14*k} 804 112z'
+    b += el('path', f'fill="{P["silk"][0][1]}"', osc('d', fl(-1), fl(1), 2.6))
+    b += flowers([(600,872,96,24),(652,842,74,20),(962,846,100,26),(1006,874,70,20)])
+    boat = f'<path d="M-92 0H92C78 44 50 56 0 56S-78 44 -92 0z" fill="{S(.42)}"/><path d="M-6 -8V-176L-86 -8z" fill="{P["stone"][0]}" stroke="{P["water"]}" stroke-width="5" stroke-linejoin="round"/><path d="M8 -8V-196C70 -150 92 -80 88 -8z" fill="{P["gold"]}"/>'
+    b += g(g(g(boat, '', tosc('rotate', '-5', '5', 4)), '', tosc('translate', '-36 0', '46 -8', 11)), 'transform="translate(1270 832)"')+birds([(300,250,.9),(420,180,.7),(1240,150,.8)])
     return svg(W, H, b, d, 'Emet')
 
 def verdict():
@@ -57,7 +55,7 @@ def verdict():
                 q += g(f'<path d="M{x-88} {y-17}v24a88 22 0 0 0 176 0v-24z" fill="{S(.2)}"/><ellipse cx="{x}" cy="{y-17}" rx="88" ry="22" fill="{S(.46)}"/><ellipse cx="{x}" cy="{y-17}" rx="60" ry="13" fill="none" stroke="{S(.66)}" stroke-width="5"/>', '', tosc('translate', '-7 0', '7 0', 6, i*.13))
         q += f'<path d="M-205 326H205C190 408 90 430 0 430S-190 408 -205 326z" fill="url(#st)"/><path d="M-205 326H205" stroke="{P["ink"]}" stroke-width="8" stroke-linecap="round"/>'
         return g(q, '', tseq('translate', v+[v[0]], 10))
-    d += rad('gl', [(0,P['gold'],.5),(1,P['gold'],0)])
+    d += rad('gl', [(0,P['glow'],.55),(1,P['glow'],0)])
     K = 16; rv = [num(ang(j/K), 2)+f' {cx} {py}' for j in range(K)]
     beam = f'<path d="M{cx-L-14} {py}C{cx-L*.5} {py-30} {cx-60} {py-58} {cx} {py-58}S{cx+L*.5} {py-30} {cx+L+14} {py}C{cx+L*.5} {py+10} {cx+60} {py+30} {cx} {py+30}S{cx-L*.5} {py+10} {cx-L-14} {py}z" fill="{S(.42)}"/><circle cx="{cx-L}" cy="{py}" r="17" fill="{P["ink"]}"/><circle cx="{cx+L}" cy="{py}" r="17" fill="{P["ink"]}"/>'
     b += pan(-1)+pan(1)+g(beam, '', tseq('rotate', rv+[rv[0]], 10))+f'<circle cx="{cx}" cy="{py-14}" r="40" fill="{P["gold"]}"/><circle cx="{cx}" cy="{py-84}" r="26" fill="{P["ink"]}"/>'
@@ -79,13 +77,13 @@ def suzune():
 
 def quorum():
     """Six empty chairs convene around a light."""
-    d = rad('gl', [(0,P['gold'],.75),(.3,P['gold'],.28),(1,P['gold'],0)]); cx, cy = 800, 560; back, front = [], []
+    d = rad('gl', [(0,P['glow'],.75),(.3,P['glow'],.28),(1,P['glow'],0)]); cx, cy = 800, 560; back, front = [], []
     d += rad('or', [(0,'#fffaf0'),(.55,P['gold']),(1,S(.45))], .5, .5, .55, .35, .3)
     ch = []
     for i in range(6):
         a = TAU*(i/6)+.0001; x, y = cx+570*math.cos(a), cy+40+235*math.sin(a); k = .78+.3*(math.sin(a)+1)/2; ch.append((math.sin(a), i, x, y, k, a))
     def chair(i, a, k):
-        c, c2, c3 = [(S(.42), S(.2), S(.62)), (P['water'], mix(P['water'], '#10232c', .5), mix(P['water'], '#ffffff', .35)), (S(.64), S(.42), S(.8))][i % 3]
+        c, c2, c3 = [(S(.42), S(.2), S(.62)), (P['water'], mix(P['water'], '#2b6fb0', .4), mix(P['water'], '#ffffff', .35)), (S(.64), S(.42), S(.8))][i % 3]
         f = -1 if math.cos(a) > 0 else 1; far = math.sin(a) < 0
         leg = lambda x, y, h: f'M{x} {y}v{h}'
         seat = 'M-78 0L-40 -44H84L52 0z'; bk = 'M-78 0L-40 -44V-250C-40 -274 -78 -240 -78 -214z'
@@ -103,44 +101,39 @@ def quorum():
     b = ripples(cx, 640, 90, 520, 4, 14, .36, w=4, op=.7)+J(back)+f'<circle cx="{cx}" cy="{cy-150}" r="330" fill="url(#gl)"/>'+thr+el('path', 'fill="url(#or)"', flow(orb, 9, 12))+J(front)
     return svg(W, H, b, d, 'quorum')
 
-def coders():
-    """Stairs you have to climb yourself. The door is only worth it if you do."""
-    d1, dr = door(1235, 520, 400, 'd', leaf=True); n = 5; x0, y0, sw, sh = 210, 850, 178, 66
-    d = d1+rad('ba', [(0,'#fffaf0'),(.4,S(.72)),(1,S(.38))], .5, .5, .6, .35, .3)
-    b = water(800, 900, 600, r0=200)
-    for i in range(n):   # floating treads, far to near
-        x, y = x0+i*sw, y0-i*sh
-        c = S(.3+.1*i); t = f'<path d="M{x} {y}L{x+46} {y-40}H{x+46+sw}L{x+sw} {y}z" fill="{mix(c,"#ffffff",.32)}"/><path d="M{x} {y}H{x+sw}V{y+34}H{x}z" fill="{c}"/><path d="M{x+sw} {y}l46 -40v34l-46 40z" fill="{mix(c,"#1a0a1c",.45)}"/>'
-        b += g(t, '', tosc('translate', '0 0', '0 12', 6, i*.12))
-    X, Y = x0+n*sw, y0-n*sh
-    c = S(.84); b += f'<path d="M{X-10} {Y}L{X+36} {Y-46}H{X+430}L{X+384} {Y}z" fill="{P["stone"][0]}"/><path d="M{X-10} {Y}H{X+384}V{Y+36}H{X-10}z" fill="{P["stone"][1]}"/><path d="M{X+384} {Y}l46 -46v36l-46 46z" fill="{P["stone"][2]}"/>'+dr
-    # the climb: one parabola per step, then through the door
-    pts = []; tm = []; m = 7; hops = n+1; r = 40
-    lx = lambda i: x0+i*sw+110; ly = lambda i: y0-i*sh-20-r
-    for i in range(hops):
-        for j in range(m):
-            q = j/m; a, e = i-1, i
-            pts.append((lx(a)+(lx(e)-lx(a))*q, ly(a)+(ly(e)-ly(a))*q-120*4*q*(1-q))); tm.append((i+q)/(hops+2.2))
-    e = (lx(n), ly(n)); pts += [e]; tm += [hops/(hops+2.2)]
-    for q in (.25, .5, .75, 1): pts.append((e[0]+(1235-e[0])*q, e[1]+(-6)*q-60*4*q*(1-q))); tm.append((hops+q)/(hops+2.2))
-    pts.append(pts[-1]); tm.append(1)
-    v = [f'{num(a,1)} {num(c,1)}' for a, c in pts]; T1 = (hops)/(hops+2.2); T2 = (hops+1)/(hops+2.2)
-    ball = f'<circle r="{r}" fill="url(#ba)"/>'
-    b += g(g(ball, '', tseq('scale', ['1', '1', '.35', '.35'], 11, times=[0, T1, T2, 1]), seq('opacity', ['0', '1', '1', '0', '0'], 11, times=[0, .07, T1+.05, T2, 1])), '', tseq('translate', v, 11, times=tm))
-    br = f'fill="none" stroke="{P["ink"]}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"'
-    b += g(f'<path d="M300 300c-44 0 -44 24 -44 60s0 58 -36 62c36 4 36 26 36 62s0 60 44 60" {br}/><path d="M470 300c44 0 44 24 44 60s0 58 36 62c-36 4 -36 26 -36 62s0 60 -44 60" {br}/><path d="M340 422h90" {br}/>', '', tosc('translate', '0 -12', '0 12', 7))
-    return svg(W, H, b, d, 'coders-zone')
+def takeoff():
+    """Every window in flight. A paper plane tows the silk past all of them."""
+    key = [(60,800),(330,850),(560,690),(760,560),(960,610),(1130,470),(1240,280),(1360,186)]
+    d, s = ribbon(key, 76, 12, 's', n=11, N=15, K=16, amp=30, waves=1.7, grad=(0, 1500), ends=(4, 3))
+    c, k = cloudlet(330, 330, 230, 'c1', 60, 20, 0, .65); c2, k2 = cloudlet(1230, 820, 240, 'c2', 60, 24, .4, .65); d += c+c2
+    skies = [('#7fd8f7','#fff3c4'), ('#ff9bb8','#ffe0a0'), ('#8df0dc','#eafff2'), ('#b9a2fb','#ffd0e6'), ('#ffc15a','#fff0b0')]
+    for i, (a, b) in enumerate(skies): d += lin(f'w{i}', [(0,a),(1,b)], 0, 0, 0, 1)+f'<clipPath id="v{i}"><rect x="-150" y="-66" width="300" height="172" rx="4"/></clipPath>'
+    def scene(i):
+        if i == 0: return f'<circle cx="60" cy="0" r="34" fill="#ffcf3f"/>'+el('path', 'fill="#ffffff"', osc('d', 'M-190 70C-150 20 -90 30 -70 50C-40 20 10 30 20 70z', 'M-150 70C-110 20 -50 30 -30 50C0 20 50 30 60 70z', 9))
+        if i == 1: return '<path d="M-150 106V60L-70 -10L0 60L70 0L150 70V106z" fill="#ff7358"/><path d="M-150 106V84L-30 40L60 90L150 50V106z" fill="#c93a72" opacity=".75"/>'
+        if i == 2: return flowers([(-80,108,90,22),(0,108,116,26),(80,108,84,22)])
+        if i == 3: return '<circle cx="-10" cy="22" r="44" fill="#fff6d8"/><circle cx="10" cy="10" r="38" fill="#c7a8f6"/>'+sparks([(80,-20,16),(-90,-10,12),(90,60,10)])
+        u = np.linspace(-190, 190, 9); f = lambda q: line_d([(x, 20+q*.5+16*math.sin(x/38+q)) for x in u])
+        return ''.join(el('path', f'fill="none" stroke="{c}" stroke-width="13"', osc('d', f(j*1.1), f(j*1.1+3.14), 5, j*.2)) for j, c in enumerate(('#ff7358', '#ffffff', '#ff4f86')))
+    def win(i, x, y, k, r):
+        b = f'<rect x="-162" y="-118" width="324" height="236" rx="26" fill="{P["stone"][0]}" stroke="{P["ink"]}" stroke-width="9"/><circle cx="-126" cy="-92" r="10" fill="#ff5f6d"/><circle cx="-96" cy="-92" r="10" fill="#ffc53d"/><circle cx="-66" cy="-92" r="10" fill="#3ccf8e"/>'
+        b += f'<rect x="-150" y="-66" width="300" height="172" rx="14" fill="url(#w{i})"/>'+g(scene(i), f'clip-path="url(#v{i})"')
+        return g(g(g(b, '', tosc('rotate', f'{r-3}', f'{r+3}', 7+i, i*.23)), '', tosc('translate', '0 -20', '0 20', 5.5+i*.6, i*.19)), f'transform="translate({x} {y}) scale({k})"')
+    back = win(3, 430, 470, .92, -8)+win(1, 1010, 330, .86, 6); front = win(0, 260, 660, .8, 5)+win(2, 740, 780, 1.02, -4)+win(4, 1180, 690, .9, 8)
+    pl = f'<path d="M150 -70L-120 -20L-40 22z" fill="#ffffff"/><path d="M150 -70L-40 22L-26 96z" fill="{S(.76)}"/><path d="M150 -70L-26 96L20 44z" fill="{S(.42)}"/><path d="M150 -70L20 44L92 78z" fill="#ffffff"/><path d="M150 -70L-120 -20L-40 22L-26 96L20 44L92 78z" fill="none" stroke="{P["ink"]}" stroke-width="8" stroke-linejoin="round"/>'
+    plane = g(g(g(pl, '', tosc('rotate', '-7', '6', 6)), '', tosc('translate', '-10 12', '14 -14', 6, .1)), 'transform="translate(1372 176) scale(.92)"')
+    return svg(W, H, k+k2+ripples(800, 930, 240, 640, 4, 16, .1, w=4, op=.7)+sparks([(700,150,26),(130,180,20),(1480,470,22),(560,250,18)])+back+s+front+plane, d, 'TakeOff')
 
 def strings():
     """Six strings over a well with a moon at the bottom. Four fingertips ride the waves."""
-    cx, cy, R = 800, 470, 330; d = rad('ho', [(0,P['deep'] if world.TH=='dark' else '#12303a'),(1,'#07131a')])+'<clipPath id="h"><circle cx="800" cy="470" r="330"/></clipPath>'
-    dm, m = sphere(cx, cy+70, 150, 'm'); d += dm; b = ''
+    cx, cy, R = 800, 470, 330; d = rad('ho', P['well'])+'<clipPath id="h"><circle cx="800" cy="470" r="330"/></clipPath>'
+    dm, m = sphere(cx, cy+70, 150, 'm', pal=[(0,'#fffef0'),(.4,'#fff0a0'),(.75,'#ffcf4a'),(1,'#ff9a45')]); d += dm; b = ''
     for i, r in enumerate((432, 408, 384, 360)): b += el('circle', f'cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{S(.25+.17*i)}" stroke-width="{[8,16,16,8][i]}" stroke-dasharray="{["2 20","60 14","22 9","2 14"][i]}" stroke-linecap="{["round","butt","butt","round"][i]}"', tseq('rotate', [f'0 {cx} {cy}', f'{[360,-360][i%2]} {cx} {cy}'], [90,120,100,80][i]))
-    b += g(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#ho)"/>'+ripples(cx, cy+75, 150, 420, 4, 12, .5, col='#4fb3b0', w=4, op=.7)+m, 'clip-path="url(#h)"')+f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{P["ink"]}" stroke-width="9"/>'
+    b += g(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#ho)"/>'+ripples(cx, cy+75, 150, 420, 4, 12, .5, col='#ffffff', w=4, op=.8)+m, 'clip-path="url(#h)"')+f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{P["ink"]}" stroke-width="9"/>'
     ys = [cy-215+86*i for i in range(6)]
     def yy(i, u, p): return ys[i]+(30-2*i)*math.sin(math.pi*u)*math.sin(TAU*(u*(1.5+.25*i)-p+i*.17))+5*math.sin(math.pi*u)*math.sin(TAU*(u*4+2*p))
     u = np.linspace(0, 1, 15)
-    for i in range(6): b += el('path', f'fill="none" stroke="{S(.86-.075*i) if world.TH=="dark" else S(.68-.09*i)}" stroke-width="{16-1.9*i:.1f}" stroke-linecap="round"', flow(lambda p: line_d([(60+1480*a, yy(i, a, p)) for a in u]), 7, 16))
+    for i in range(6): b += el('path', f'fill="none" stroke="{S(.86-.075*i) if world.TH=="dark" else S(.7-.13*i)}" stroke-width="{16-1.9*i:.1f}" stroke-linecap="round"', flow(lambda p: line_d([(60+1480*a, yy(i, a, p)) for a in u]), 7, 16))
     dots = [(1, .36, .05), (2, .47, .06), (3, .55, .05), (4, .665, .045)]; K = 24
     pos = lambda k, p: (60+1480*(dots[k][1]+dots[k][2]*math.sin(TAU*(p+k*.12))), yy(dots[k][0], dots[k][1]+dots[k][2]*math.sin(TAU*(p+k*.12)), p))
     lk = lambda p: 'M'+'L'.join(f'{num(a,1)} {num(c,1)}' for a, c in (pos(k, p) for k in range(4)))
@@ -152,9 +145,9 @@ def strings():
 
 def marque():
     """An abacus of pearls, doing the arithmetic by itself."""
-    d = lin('fr', [(0,S(.22)),(.5,S(.46)),(1,S(.2))]); x0, x1, y0, y1 = 270, 1330, 130, 790
-    cols = [S(.44), S(.64), P['water'], S(.8), S(.28)]
-    for i, c in enumerate(cols): d += rad(f'p{i}', [(0,'#fffaf0'),(.35,mix(c,'#ffffff',.35)),(.75,c),(1,mix(c,'#180a1c',.5))], .5, .5, .58, .34, .28)
+    d = lin('fr', [(0,'#38bfcb'),(.5,'#7fe8d6'),(1,'#38bfcb')]); x0, x1, y0, y1 = 270, 1330, 130, 790
+    cols = ['#ff7358', '#ffb13d', '#35cbbf', '#a98bf5', '#ff5f93']
+    for i, c in enumerate(cols): d += rad(f'p{i}', [(0,'#fffaf0'),(.35,mix(c,'#ffffff',.35)),(.75,c),(1,mix(c,'#c93a72',.35))], .5, .5, .58, .34, .28)
     o = ''; rows = 5; r = 56
     for j in range(rows):
         y = y0+76+j*(y1-y0-152)/(rows-1); o += f'<path d="M{x0} {num(y)}H{x1}" stroke="{P["dim"]}" stroke-width="8"/>'
@@ -170,8 +163,8 @@ def marque():
 def stonks():
     """A candlestick chart that took the name literally. The moving average is silk."""
     d, s = ribbon([(20,650),(260,560),(520,620),(800,430),(1080,480),(1320,300),(1580,330)], 80, 14, 's', n=11, N=14, K=16, amp=34, waves=1.8, grad=(0, 1600), ends=(4, 4))
-    up = lin('u', [(0,S(.3)),(.3,S(.72)),(.45,S(.86)),(1,S(.4))]); dn = lin('n', [(0,mix(P['water'],'#0b1c26',.6)),(.35,mix(P['water'],'#ffffff',.45)),(1,mix(P['water'],'#0b1c26',.45))])
-    d += up+dn+rad('gl', [(0,P['gold'],.6),(.4,P['gold'],.18),(1,P['gold'],0)])
+    up = lin('u', [(0,S(.3)),(.3,S(.72)),(.45,S(.86)),(1,S(.4))]); dn = lin('n', [(0,mix(P['water'],'#2b6fb0',.4)),(.35,mix(P['water'],'#ffffff',.45)),(1,mix(P['water'],'#2b6fb0',.3))])
+    d += up+dn+rad('gl', [(0,P['glow'],.65),(.4,P['glow'],.2),(1,P['glow'],0)])
     X = [190+i*203 for i in range(7)]; top = [560, 470, 545, 390, 450, 270, 330]; bot = [800, 700, 770, 640, 640, 520, 520]; kind = [1, 1, 0, 1, 0, 1, 0]
     b = ''.join(ripples(x, 885, 40, 190, 2, 12, .16, w=4, op=.6) for x in X); fr = ''
     for i, x in enumerate(X):

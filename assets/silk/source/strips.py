@@ -20,28 +20,29 @@ def ribbon(key, w, dur, id, n=12, N=16, K=16, amp=40, waves=2.2, twists=1.5, end
     hi = P['silk'][5][1]
     return defs, silk(cen, wid, tw, paint, dur, n=n, N=N, K=K, ph=ph, sheen=[(-.98, hi, 4, .5), (.98, hi, 4, .45)])
 
-def moon(cx, cy, r, phase, id):
-    """A sphere with part of its face in shadow. phase 0..1 = new to full."""
-    d, b = sphere(cx, cy, r, id)
-    k = (1-2*phase)*r
-    if phase < 1:
-        sh = lambda q: f'M{num(cx)} {num(cy-r*1.02)}A{num(r*1.02)} {num(r*1.02)} 0 0 0 {num(cx)} {num(cy+r*1.02)}C{num(cx+q*1.33)} {num(cy+r*.62)} {num(cx+q*1.33)} {num(cy-r*.62)} {num(cx)} {num(cy-r*1.02)}z'
-        b += el('path', f'fill="{P["bg"]}" opacity=".9"', osc('d', sh(k), sh(k-.09*r), 14))
-        b += f'<circle cx="{num(cx)}" cy="{num(cy)}" r="{num(r)}" fill="none" stroke="{P["water"]}" stroke-width="4" opacity=".55"/>'
-    return d, b
+PLANETS = [[(0,'#fffef0'),(.35,'#fff0a0'),(.7,'#ffcf4a'),(1,'#ff9a45')], [(0,'#f4fffb'),(.35,'#b8f5e6'),(.7,'#5fdccf'),(1,'#2fa9d0')],
+    [(0,'#fff8f6'),(.35,'#ffd3d6'),(.7,'#ff8fae'),(1,'#f0609a')], [(0,'#fdf8ff'),(.35,'#e2d2ff'),(.7,'#b79bf7'),(1,'#8a78e8')]]
+def planet(cx, cy, r, k, id):
+    """A small bright world with one moon going round it."""
+    d, b = sphere(cx, cy, r, id, pal=PLANETS[k]); K = 24; a = [TAU*j/K for j in range(K+1)]; dot = PLANETS[(k+2)%4][2][1]
+    pos = [f'{num(cx+r*1.55*math.cos(q),1)} {num(cy+r*.42*math.sin(q)-r*.34*math.cos(q),1)}' for q in a]
+    f = [math.sin(q) >= -1e-6 for q in a]                       # near half of the orbit
+    c = f'<circle r="{num(r*.17)}" fill="{dot}"/>'
+    half = lambda near: g(g(c, '', seq('opacity', ['1','1','0','0','1'] if near else ['0','0','1','1','0'], 12, times=[0,.499,.5,.999,1])), '', tseq('translate', pos, 12))
+    return d, half(False)+b, half(True)
 
 H = {  # word, front letters, ribbon path, moon phase
- 'now': ('Now', {0, 2}, [(90,420),(420,250),(820,330),(1250,210),(1750,330),(2250,200),(2700,300),(3110,150)], .12, 0),
- 'work': ('Work', {1, 3}, [(60,140),(380,330),(840,240),(1300,350),(1800,200),(2300,330),(2750,210),(3120,360)], .37, .2),
- 'record': ('Record', {0, 2, 3, 5}, [(80,430),(420,260),(900,330),(1400,220),(1850,330),(2300,190),(2720,320),(3110,170)], .63, .4),
- 'toolkit': ('Toolkit', {0, 2, 4, 6}, [(60,150),(420,320),(900,230),(1400,340),(1850,210),(2300,340),(2720,220),(3120,350)], .86, .6),
+ 'now': ('Now', {0, 2}, [(90,420),(420,250),(820,330),(1250,210),(1750,330),(2250,200),(2700,300),(3110,150)], 0, 0),
+ 'work': ('Work', {1, 3}, [(60,140),(380,330),(840,240),(1300,350),(1800,200),(2300,330),(2750,210),(3120,360)], 1, .2),
+ 'record': ('Record', {0, 2, 3, 5}, [(80,430),(420,260),(900,330),(1400,220),(1850,330),(2300,190),(2720,320),(3110,170)], 2, .4),
+ 'toolkit': ('Toolkit', {0, 2, 4, 6}, [(60,150),(420,320),(900,230),(1400,340),(1850,210),(2300,340),(2720,220),(3120,350)], 3, .6),
 }
 def head(k):
     w, fr, key, mp, ph = H[k]
     d, s = ribbon(key, 88, 16, 's', n=11, N=16, K=14, amp=34, waves=1.8, ph=ph, ends=(4, 4))
-    dm, m = moon(2700, 262, 150, mp, 'm')
+    dm, m, near = planet(2700, 262, 150, mp, 'm')
     L = letters(swell(w, 120, 440, 470, 260, 860, 9, .11, ph, 4), P['ink'])
-    return svg(3200, 540, m+''.join(l for i, l in enumerate(L) if i not in fr)+s+''.join(l for i, l in enumerate(L) if i in fr), d+dm, w)
+    return svg(3200, 540, sparks([(1900,90,26),(2280,470,22),(1500,470,20),(3000,80,24)])+m+''.join(l for i, l in enumerate(L) if i not in fr)+s+near+''.join(l for i, l in enumerate(L) if i in fr), d+dm, w)
 
 ROWS = [['Python','TypeScript','Rust','SQL','C','JavaScript','React','Next.js'], ['FastAPI','Supabase','Prisma','Git','Vercel','Railway','Cloudflare Workers','OpenRouter','ESP32']]
 def river():
@@ -80,4 +81,7 @@ def foot():
     sp = el('path', 'fill="url(#sp)"', osc('d', 'M2399 960L2721 960L2930 1230L2170 1230z', 'M2399 960L2721 960L2840 1230L2270 1230z', 16))
     L = letters(swell('Say hello', 120, 760, 640, 260, 880, 12, .075, 0, 4), P['ink'])
     fr = {0, 1, 4, 5, 7}
-    return svg(W, HH, ripples(2560, 978, 180, 610, 5, 18, .15, w=5, op=.8)+sp+''.join(l for i, l in enumerate(L) if i not in fr)+dr+s+''.join(l for i, l in enumerate(L) if i in fr), d+dd, 'Say hello')
+    c1, k1 = cloudlet(1750, 330, 330, 'c1', 100, 28, 0, .6); c2, k2 = cloudlet(700, 1120, 420, 'c2', 110, 32, .3, .5); d += c1+c2
+    sky = k1+k2+sparks([(1500,140,36),(2080,480,30),(180,1060,30),(3040,240,36),(1500,1060,34)])+birds([(1900,190,1),(2040,120,.75)])
+    fl = flowers([(2170,1035,120,32),(2245,1062,84,24),(2318,1025,190,42),(2900,1020,150,40),(3010,1055,200,44)])
+    return svg(W, HH, sky+ripples(2560, 978, 180, 610, 5, 18, .15, w=5, op=.8)+sp+''.join(l for i, l in enumerate(L) if i not in fr)+dr+fl+s+''.join(l for i, l in enumerate(L) if i in fr), d+dd, 'Say hello')

@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hero-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/hero-dark.svg" />
-  <img src="assets/silk/hero-light.svg" alt="Francis Reuben R. A door stands open on the water, and a ribbon of silk pours out of it and threads through the letters of the name." width="100%" />
+  <img src="assets/silk/hero-light.svg" alt="Francis Reuben R. A door stands open on the water, and a bright ribbon of silk pours out of it and threads through the letters of the name." width="100%" />
 </picture>
 
 **B.Tech CSE (Data Science) at RV University, Bengaluru.** I start from a problem someone actually has, ship a rough version early, and rebuild it until it holds. Most of what is below was built to solve something specific, not to fill a repository list.
@@ -40,7 +40,7 @@
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/emet-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/emet-dark.svg" />
-          <img src="assets/silk/emet-light.svg" alt="An eye with a keyhole for a pupil, watching over still water. Opens the Emet repository." width="100%" />
+          <img src="assets/silk/emet-light.svg" alt="A striped lighthouse on a flowering island, its beam sweeping over a small sailboat. Opens the Emet repository." width="100%" />
         </picture>
       </a>
       <br /><strong><a href="https://github.com/francisreubenr-rvu/Emet">Emet</a></strong><br />
@@ -88,23 +88,23 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/coders-zone">
+      <a href="https://github.com/francisreubenr-rvu/takeoff">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/coders-zone-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/coders-zone-dark.svg" />
-          <img src="assets/silk/coders-zone-light.svg" alt="A ball climbing floating stairs to an open door. Opens the coders-zone repository." width="100%" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/takeoff-still.svg" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/takeoff-dark.svg" />
+          <img src="assets/silk/takeoff-light.svg" alt="A paper plane towing a ribbon of silk past five floating windows. Opens the TakeOff repository." width="100%" />
         </picture>
       </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/coders-zone">coders-zone</a></strong><br />
-      Attempt-first AI coding mentor for C, C++, Java and Python coursework.<br />
-      <sub>TypeScript</sub>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/takeoff">TakeOff</a></strong> &nbsp;<a href="https://francisreubenr-rvu.github.io/takeoff/">website</a><br />
+      Window switcher for macOS. Every window on every desktop, one Command-Tab away. Free and open source.<br />
+      <sub>Swift</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/strings-guitar">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/strings-guitar-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/strings-guitar-dark.svg" />
-          <img src="assets/silk/strings-guitar-light.svg" alt="Six guitar strings rippling over a well with a moon in it. Opens the strings-guitar repository." width="100%" />
+          <img src="assets/silk/strings-guitar-light.svg" alt="Six guitar strings rippling over a well with a sun in it. Opens the strings-guitar repository." width="100%" />
         </picture>
       </a>
       <br /><strong><a href="https://github.com/francisreubenr-rvu/strings-guitar">strings-guitar</a></strong><br />
