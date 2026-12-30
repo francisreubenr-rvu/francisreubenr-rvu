@@ -89,7 +89,7 @@ def label(name, pts):
     out={k:[w2c(s,s.camera,Vector(p)).x*W,(1-w2c(s,s.camera,Vector(p)).y)*H] for k,p in pts.items()}; os.makedirs(os.path.join(HERE,'labels'),exist_ok=True); json.dump(out,open(os.path.join(HERE,'labels',name+'.json'),'w'))
 def activity():
     """One marble block per day, height in true proportion to the contributions GitHub shows for it."""
-    C={DT.date.fromisoformat(k):v for k,v in json.load(open(os.path.join(HERE,'contrib.json'))).items()}; d0=DT.date(2025,12,28); d1=DT.date(2026,12,30); u=.108; g=.088; k=2.55/128
+    C={DT.date.fromisoformat(k):v for k,v in json.load(open(os.path.join(HERE,'contrib.json'))).items()}; d0=DT.date(2025,12,28); d1=DT.date(2026,12,29); u=.108; g=.088; k=2.55/128
     days=[d0+DT.timedelta(i) for i in range((d1-d0).days+1)]; nw=(len(days)+6)//7; cx=lambda w:(w-(nw-1)/2)*u; cy=lambda r:(3-r)*u*1.7
     plinth(nw*u+.3,7*u*1.7+.3,.14); F0=np.array([[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]])[:,::-1]; V=[];F=[];TOP=[];HT=[];XX=[]; hot=max(C,key=C.get); orange=None; pts={}
     for i,d in enumerate(days):
@@ -107,7 +107,7 @@ def activity():
     return pose
 def languages():
     """One fluted drum per repository, stacked by main language."""
-    N=[('TYPESCRIPT',10),('PYTHON',8),('HTML',6),('JAVASCRIPT',3),('OTHER',4)]; plinth(3.7,1.05,.2); X=np.linspace(-1.42,1.42,5); r,dh=.235,.182; M=marble(scale=1.2); G=glow(power=1.); S=[]; fl=lambda a,R,z:R*(1-.085*(.5+.5*np.cos(a*16))**1.5); pts={}
+    N=[('TYPESCRIPT',10),('PYTHON',9),('HTML',6),('JAVASCRIPT',3),('OTHER',4)]; plinth(3.7,1.05,.2); X=np.linspace(-1.42,1.42,5); r,dh=.235,.182; M=marble(scale=1.2); G=glow(power=1.); S=[]; fl=lambda a,R,z:R*(1-.085*(.5+.5*np.cos(a*16))**1.5); pts={}
     for i,(x,(nm,n)) in enumerate(zip(X,N)):
         for j in range(n):
             o=lathe([(0,0),(r*.97,0),(r,.012),(r,dh-.018),(r*.97,dh-.006),(0,dh-.006)],G if (i==0) else M,(x,0,.2+dh*j),n=128,flute=fl); a=o.data.attributes['rest']; k=len(o.data.vertices); c=np.empty(k*3); o.data.vertices.foreach_get('co',c); a.data.foreach_set('vector',(c.reshape(-1,3)+i*1.9+j*.7).ravel()); S.append((o,i,j,n))

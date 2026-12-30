@@ -38,7 +38,7 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/activity-dark-still.webp" />
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/activity-light-still.webp" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/stone/activity-dark.webp" />
-  <img src="assets/stone/activity-light.webp" alt="3D chart of 1,202 GitHub contributions from December 28, 2025 to December 30, 2026, one marble block per day. The three tallest towers are October 17 with 128, September 15 with 98 and June 15 with 74." width="100%" />
+  <img src="assets/stone/activity-light.webp" alt="3D chart of 1,189 GitHub contributions from December 28, 2025 to December 29, 2026, one marble block per day. The three tallest towers are October 17 with 128, September 15 with 98 and June 15 with 74." width="100%" />
 </picture>
 
 <table>
@@ -48,7 +48,7 @@
         <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/languages-dark-still.webp" />
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/languages-light-still.webp" />
         <source media="(prefers-color-scheme: dark)" srcset="assets/stone/languages-dark.webp" />
-        <img src="assets/stone/languages-light.webp" alt="3D chart of 31 public repositories by main language, one marble disc each: TypeScript 10, Python 8, HTML 6, JavaScript 3, other 4." width="100%" />
+        <img src="assets/stone/languages-light.webp" alt="3D chart of 32 public repositories by main language, one marble disc each: TypeScript 10, Python 9, HTML 6, JavaScript 3, other 4." width="100%" />
       </picture>
     </td>
     <td width="50%" valign="top">
@@ -62,7 +62,7 @@
   </tr>
 </table>
 
-<sub>Counted from public GitHub data on December 30, 2026. Forks are left out of the repository count.</sub>
+<sub>Counted from public GitHub data on December 30, 2026, up to the end of December 29 for contributions. Forks are left out of the repository count.</sub>
 
 <br />
 
