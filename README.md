@@ -1,7 +1,8 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hero-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/hero-dark.svg" />
-  <img src="assets/silk/hero-light.svg" alt="Francis Reuben R. A door stands open on the water, and a bright ribbon of silk pours out of it and threads through the letters of the name." width="100%" />
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/hero-dark-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/hero-light-still.webp" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/hero-dark.webp" />
+  <img src="assets/stone/hero-light.webp" alt="Francis Reuben R. A pair of carved marble wings, wrapped shut between the two lines of the name, opens on a blaze of orange light and closes again." width="100%" />
 </picture>
 
 **B.Tech CSE (Data Science) at RV University, Bengaluru.** I start from a problem someone actually has, ship a rough version early, and rebuild it until it holds. Most of what is below was built to solve something specific, not to fill a repository list.
@@ -12,9 +13,9 @@
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-now-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-now-dark.svg" />
-  <img src="assets/silk/head-now-light.svg" alt="Now" width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/head-now-still.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/head-now-dark.svg" />
+  <img src="assets/stone/head-now-light.svg" alt="Now" width="100%" />
 </picture>
 </h3>
 
@@ -27,115 +28,163 @@
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-work-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-work-dark.svg" />
-  <img src="assets/silk/head-work-light.svg" alt="Work" width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/head-numbers-still.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/head-numbers-dark.svg" />
+  <img src="assets/stone/head-numbers-light.svg" alt="Numbers" width="100%" />
+</picture>
+</h3>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/activity-dark-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/activity-light-still.webp" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/activity-dark.webp" />
+  <img src="assets/stone/activity-light.webp" alt="3D chart of 1,202 GitHub contributions from December 28, 2025 to December 30, 2026, one marble block per day. The three tallest towers are October 17 with 128, September 15 with 98 and June 15 with 74." width="100%" />
+</picture>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/languages-dark-still.webp" />
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/languages-light-still.webp" />
+        <source media="(prefers-color-scheme: dark)" srcset="assets/stone/languages-dark.webp" />
+        <img src="assets/stone/languages-light.webp" alt="3D chart of 31 public repositories by main language, one marble disc each: TypeScript 10, Python 8, HTML 6, JavaScript 3, other 4." width="100%" />
+      </picture>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/wins-dark-still.webp" />
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/wins-light-still.webp" />
+        <source media="(prefers-color-scheme: dark)" srcset="assets/stone/wins-dark.webp" />
+        <img src="assets/stone/wins-light.webp" alt="Six carved cups on three black blocks: one CyberShield 2026 win in orange, two State KISA debate titles and three Best MUNner awards." width="100%" />
+      </picture>
+    </td>
+  </tr>
+</table>
+
+<sub>Counted from public GitHub data on December 30, 2026. Forks are left out of the repository count.</sub>
+
+<br />
+
+<h3>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/head-work-still.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/head-work-dark.svg" />
+  <img src="assets/stone/head-work-light.svg" alt="Work" width="100%" />
 </picture>
 </h3>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/Emet">
+      <a href="https://github.com/francisreubenr-rvu/kirana-ledger">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/emet-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/emet-dark.svg" />
-          <img src="assets/silk/emet-light.svg" alt="A striped lighthouse on a flowering island, its beam sweeping over a small sailboat. Opens the Emet repository." width="100%" />
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/kirana-ledger-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/kirana-ledger-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/kirana-ledger-dark.webp" />
+          <img src="assets/stone/kirana-ledger-light.webp" alt="A voice waveform of marble bars moves above a thick black ledger book, one bar glowing orange. Opens the Kirana Ledger repository." width="100%" />
         </picture>
       </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/Emet">Emet</a></strong><br />
-      RAG-based vulnerability intelligence platform. The v2.0 build won CyberShield 2026.<br />
-      <sub>Python</sub>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/kirana-ledger">Kirana Ledger</a></strong> &nbsp;<a href="https://francisreubenr-rvu.github.io/kirana-ledger/">website</a> &nbsp;<a href="https://francisreubenr-rvu.github.io/kirana-ledger/demo.html">live demo</a><br />
+      A shopkeeper says one mixed-language sentence and the credit, sales and stock books update. Built with Varun Devaraj for India Runs on Voice 2026.<br />
+      <sub>Python · Sarvam AI · ESP32-S3</sub>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/verdict-room">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/verdict-room-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/verdict-room-dark.svg" />
-          <img src="assets/silk/verdict-room-light.svg" alt="Scales where one star outweighs a stack of coins. Opens the verdict-room repository." width="100%" />
-        </picture>
-      </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/verdict-room">verdict-room</a></strong> &nbsp;<a href="https://verdict-room.vercel.app">live demo</a><br />
-      Purchase research assistant. Reads reviews, flags who got paid, gives a sourced verdict.<br />
-      <sub>Next.js · Prisma · Groq</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/suzune">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/suzune-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/suzune-dark.svg" />
-          <img src="assets/silk/suzune-light.svg" alt="A swinging bell whose sound leaves as a ribbon of silk. Opens the suzune repository." width="100%" />
-        </picture>
-      </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/suzune">suzune</a></strong><br />
-      Local-first voice dictation for macOS. Press a key, speak, get clean text in any app.<br />
-      <sub>Tauri · Rust</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/quorum">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/quorum-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/quorum-dark.svg" />
-          <img src="assets/silk/quorum-light.svg" alt="Six empty chairs floating around a glowing orb. Opens the quorum repository." width="100%" />
-        </picture>
-      </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/quorum">quorum</a></strong><br />
-      Multi-agent AI advisory boardroom.<br />
-      <sub>TypeScript</sub>
-    </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/takeoff">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/takeoff-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/takeoff-dark.svg" />
-          <img src="assets/silk/takeoff-light.svg" alt="A paper plane towing a ribbon of silk past five floating windows. Opens the TakeOff repository." width="100%" />
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/takeoff-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/takeoff-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/takeoff-dark.webp" />
+          <img src="assets/stone/takeoff-light.webp" alt="Six marble slabs shuffle forward one at a time, and the front one turns solid orange. Opens the TakeOff repository." width="100%" />
         </picture>
       </a>
       <br /><strong><a href="https://github.com/francisreubenr-rvu/takeoff">TakeOff</a></strong> &nbsp;<a href="https://francisreubenr-rvu.github.io/takeoff/">website</a><br />
       Window switcher for macOS. Every window on every desktop, one Command-Tab away. Free and open source.<br />
       <sub>Swift</sub>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/strings-guitar">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/strings-guitar-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/strings-guitar-dark.svg" />
-          <img src="assets/silk/strings-guitar-light.svg" alt="Six guitar strings rippling over a round window with a sunrise at sea. Opens the strings-guitar repository." width="100%" />
-        </picture>
-      </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/strings-guitar">strings-guitar</a></strong><br />
-      Webcam guitar coach with real-time hand tracking.<br />
-      <sub>Next.js · MediaPipe</sub>
-    </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/francisreubenr-rvu/marque">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/marque-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/marque-dark.svg" />
-          <img src="assets/silk/marque-light.svg" alt="An abacus of pearls that slides its own beads. Opens the marque repository." width="100%" />
-        </picture>
-      </a>
-      <br /><strong><a href="https://github.com/francisreubenr-rvu/marque">marque</a></strong> &nbsp;<a href="https://francisreubenr-rvu.github.io/marque/">live demo</a><br />
-      SGPA calculator. The most finished thing here.<br />
-      <sub>React · Vite</sub>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/stonks">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/stonks-still.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/silk/stonks-dark.svg" />
-          <img src="assets/silk/stonks-light.svg" alt="A candlestick chart made of real candles, with silk for the moving average. Opens the stonks repository." width="100%" />
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/stonks-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/stonks-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/stonks-dark.webp" />
+          <img src="assets/stone/stonks-light.webp" alt="A candlestick chart carved from fluted marble columns, one of them orange. Opens the stonks repository." width="100%" />
         </picture>
       </a>
       <br /><strong><a href="https://github.com/francisreubenr-rvu/stonks">stonks</a></strong> &nbsp;<a href="https://francisreubenr-rvu.github.io/stonks/">live demo</a><br />
       Indian stock and mutual fund screener, NSE and BSE.<br />
       <sub>TypeScript · Cloudflare Worker</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/francisreubenr-rvu/recurrence">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/recurrence-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/recurrence-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/recurrence-dark.webp" />
+          <img src="assets/stone/recurrence-light.webp" alt="Four marble rings turn inside one another while a glowing orange bead circles the outer one. Opens the Recurrence repository." width="100%" />
+        </picture>
+      </a>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/recurrence">Recurrence</a></strong><br />
+      On-call incident agent that remembers past outages, including the fixes that failed. Team prototype.<br />
+      <sub>Python · Hindsight · Groq</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/francisreubenr-rvu/sih-2026">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/dhristi-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/dhristi-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/dhristi-dark.webp" />
+          <img src="assets/stone/dhristi-light.webp" alt="Black bars slide across the orange lines carved into a marble tablet and cover them. Opens the Dhristi repository." width="100%" />
+        </picture>
+      </a>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/sih-2026">Dhristi</a></strong> &nbsp;<a href="https://francisreubenr-rvu.github.io/sih-2026/">website</a><br />
+      Lets a browser agent understand your screen while faces and personal details stay on your device. Team entry for Smart India Hackathon 2026.<br />
+      <sub>ONNX · Node · Groq</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/francisreubenr-rvu/ShockTwin">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/shocktwin-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/shocktwin-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/shocktwin-dark.webp" />
+          <img src="assets/stone/shocktwin-light.webp" alt="A row of marble slabs topples like dominoes and stops against one orange block. Opens the ShockTwin repository." width="100%" />
+        </picture>
+      </a>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/ShockTwin">ShockTwin</a></strong><br />
+      Supply-shock simulator: knock out one supplier and watch the damage travel. Team build for SAP HackFest 2026.<br />
+      <sub>JavaScript · GraphSAGE</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/francisreubenr-rvu/smart-battery-leak-anomaly-sentinel">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/sentinel-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/sentinel-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/sentinel-dark.webp" />
+          <img src="assets/stone/sentinel-light.webp" alt="Four marble battery cells in a row, and the orange one slowly swells. Opens the Battery Sentinel repository." width="100%" />
+        </picture>
+      </a>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/smart-battery-leak-anomaly-sentinel">Battery Sentinel</a></strong><br />
+      ESP32 node that watches a battery pack for vapour, swelling and heat, and sounds a local alarm. Four-person IoT project.<br />
+      <sub>C++ · Python · ESP32</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/francisreubenr-rvu/Emet">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/emet-dark-still.webp" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/emet-light-still.webp" />
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stone/emet-dark.webp" />
+          <img src="assets/stone/emet-light.webp" alt="A rough-cut marble monolith splits down the middle and hot orange light burns in the crack. Opens the Emet repository." width="100%" />
+        </picture>
+      </a>
+      <br /><strong><a href="https://github.com/francisreubenr-rvu/Emet">Emet</a></strong><br />
+      RAG-based vulnerability intelligence platform. The v2.0 build won CyberShield 2026.<br />
+      <sub>Python</sub>
     </td>
   </tr>
 </table>
@@ -146,9 +195,9 @@
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-record-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-record-dark.svg" />
-  <img src="assets/silk/head-record-light.svg" alt="Record" width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/head-record-still.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/head-record-dark.svg" />
+  <img src="assets/stone/head-record-light.svg" alt="Record" width="100%" />
 </picture>
 </h3>
 
@@ -163,16 +212,16 @@ The debate habit is the reason my READMEs argue a position and my pull requests 
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-toolkit-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-toolkit-dark.svg" />
-  <img src="assets/silk/head-toolkit-light.svg" alt="Toolkit" width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/head-toolkit-still.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/head-toolkit-dark.svg" />
+  <img src="assets/stone/head-toolkit-light.svg" alt="Toolkit" width="100%" />
 </picture>
 </h3>
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/river-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/river-dark.svg" />
-  <img src="assets/silk/river-light.svg" alt="Tool names drifting past on a current of silk. They are listed in full below." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/tools-still.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/tools-dark.svg" />
+  <img src="assets/stone/tools-light.svg" alt="Tool names in heavy type sliding past in two directions. They are listed in full below." width="100%" />
 </picture>
 
 **Languages** Python, C, TypeScript, JavaScript, SQL, Rust<br />
@@ -184,12 +233,13 @@ The debate habit is the reason my READMEs argue a position and my pull requests 
 
 <a href="https://www.linkedin.com/in/francisreubenr">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hello-still.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/silk/hello-dark.svg" />
-  <img src="assets/silk/hello-light.svg" alt="Say hello. The ribbon runs past the words and home through a second open door. Opens LinkedIn." width="100%" />
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stone/hello-dark-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stone/hello-light-still.webp" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stone/hello-dark.webp" />
+  <img src="assets/stone/hello-light.webp" alt="Say hello. A single marble feather falls slowly past the words. Opens LinkedIn." width="100%" />
 </picture>
 </a>
 
 If you have an internship that needs someone who ships and can defend the design afterwards, [message me on LinkedIn](https://www.linkedin.com/in/francisreubenr).
 
-<sub>The door always opens onto the other time of day. Switch GitHub between light and dark and look again.</sub>
+<sub>Every sculpture on this page is modelled, lit and rendered in code. The source is in <a href="assets/stone/source">assets/stone/source</a>.</sub>
