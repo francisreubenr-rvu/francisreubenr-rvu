@@ -1,6 +1,5 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/hero-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hero-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hero-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/hero-dark.svg" />
   <img src="assets/silk/hero-light.svg" alt="Francis Reuben R. A door stands open on the water, and a ribbon of silk pours out of it and threads through the letters of the name." width="100%" />
 </picture>
@@ -13,8 +12,7 @@
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/head-now-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-now-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-now-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-now-dark.svg" />
   <img src="assets/silk/head-now-light.svg" alt="Now" width="100%" />
 </picture>
@@ -29,8 +27,7 @@
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/head-work-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-work-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-work-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-work-dark.svg" />
   <img src="assets/silk/head-work-light.svg" alt="Work" width="100%" />
 </picture>
@@ -41,8 +38,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/Emet">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/emet-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/emet-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/emet-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/emet-dark.svg" />
           <img src="assets/silk/emet-light.svg" alt="An eye with a keyhole for a pupil, watching over still water. Opens the Emet repository." width="100%" />
         </picture>
@@ -54,8 +50,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/verdict-room">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/verdict-room-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/verdict-room-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/verdict-room-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/verdict-room-dark.svg" />
           <img src="assets/silk/verdict-room-light.svg" alt="Scales where one star outweighs a stack of coins. Opens the verdict-room repository." width="100%" />
         </picture>
@@ -69,8 +64,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/suzune">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/suzune-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/suzune-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/suzune-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/suzune-dark.svg" />
           <img src="assets/silk/suzune-light.svg" alt="A swinging bell whose sound leaves as a ribbon of silk. Opens the suzune repository." width="100%" />
         </picture>
@@ -82,8 +76,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/quorum">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/quorum-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/quorum-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/quorum-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/quorum-dark.svg" />
           <img src="assets/silk/quorum-light.svg" alt="Six empty chairs floating around a glowing orb. Opens the quorum repository." width="100%" />
         </picture>
@@ -97,8 +90,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/coders-zone">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/coders-zone-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/coders-zone-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/coders-zone-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/coders-zone-dark.svg" />
           <img src="assets/silk/coders-zone-light.svg" alt="A ball climbing floating stairs to an open door. Opens the coders-zone repository." width="100%" />
         </picture>
@@ -110,8 +102,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/strings-guitar">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/strings-guitar-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/strings-guitar-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/strings-guitar-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/strings-guitar-dark.svg" />
           <img src="assets/silk/strings-guitar-light.svg" alt="Six guitar strings rippling over a well with a moon in it. Opens the strings-guitar repository." width="100%" />
         </picture>
@@ -125,8 +116,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/marque">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/marque-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/marque-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/marque-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/marque-dark.svg" />
           <img src="assets/silk/marque-light.svg" alt="An abacus of pearls that slides its own beads. Opens the marque repository." width="100%" />
         </picture>
@@ -138,8 +128,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/francisreubenr-rvu/stonks">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/stonks-dark-still.svg" />
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/stonks-light-still.svg" />
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/stonks-still.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="assets/silk/stonks-dark.svg" />
           <img src="assets/silk/stonks-light.svg" alt="A candlestick chart made of real candles, with silk for the moving average. Opens the stonks repository." width="100%" />
         </picture>
@@ -157,8 +146,7 @@
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/head-record-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-record-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-record-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-record-dark.svg" />
   <img src="assets/silk/head-record-light.svg" alt="Record" width="100%" />
 </picture>
@@ -175,16 +163,14 @@ The debate habit is the reason my READMEs argue a position and my pull requests 
 
 <h3>
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/head-toolkit-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-toolkit-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/head-toolkit-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/head-toolkit-dark.svg" />
   <img src="assets/silk/head-toolkit-light.svg" alt="Toolkit" width="100%" />
 </picture>
 </h3>
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/river-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/river-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/river-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/river-dark.svg" />
   <img src="assets/silk/river-light.svg" alt="Tool names drifting past on a current of silk. They are listed in full below." width="100%" />
 </picture>
@@ -198,8 +184,7 @@ The debate habit is the reason my READMEs argue a position and my pull requests 
 
 <a href="https://www.linkedin.com/in/francisreubenr">
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/silk/hello-dark-still.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hello-light-still.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/silk/hello-still.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/silk/hello-dark.svg" />
   <img src="assets/silk/hello-light.svg" alt="Say hello. The ribbon runs past the words and home through a second open door. Opens LinkedIn." width="100%" />
 </picture>
